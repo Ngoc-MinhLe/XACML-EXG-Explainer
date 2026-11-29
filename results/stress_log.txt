@@ -1,0 +1,26 @@
+{
+ "policies": 1000,
+ "requests": 64000,
+ "outcomes": {
+  "P": 14956,
+  "D": 16864,
+  "NA": 25332,
+  "IndD": 1166,
+  "IndP": 1316,
+  "IndDP": 4366
+ },
+ "explained": 38668,
+ "sets": 51227,
+ "sufficient": 51227,
+ "irredundant": 51227,
+ "requestsAllValid": 38668,
+ "algorithmsUsed": {
+  "permit-overrides": 706,
+  "deny-overrides": 1463,
+  "only-one-applicable": 181,
+  "first-applicable": 715,
+  "deny-unless-permit": 730,
+  "permit-unless-deny": 703
+ },
+ "failures": []
+}

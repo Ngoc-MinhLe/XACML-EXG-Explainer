@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Converted from policies/original/sis_policy.xml (strict: MustBePresent=true) by experiments/convert_to_xacml3.js -->
+<PolicySet xmlns="urn:oasis:names:tc:xacml:3.0:core:schema:wd-17" PolicySetId="SIS-University-Portal" Version="1.0" PolicyCombiningAlgId="urn:oasis:names:tc:xacml:3.0:policy-combining-algorithm:permit-overrides">
+  <Target/>
+  <Policy PolicyId="Faculty-Management" Version="1.0" RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:permit-overrides">
+    <Target>
+      <AnyOf>
+        <AllOf>
+          <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">professor</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="role" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Match>
+        </AllOf>
+      </AnyOf>
+    </Target>
+    <Rule RuleId="R1" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R2" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R3" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R4" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R5" Effect="Deny">
+      <Target>
+        <AnyOf>
+          <AllOf>
+            <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">delete-user</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action" AttributeId="action" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Match>
+          </AllOf>
+        </AnyOf>
+      </Target>
+    </Rule>
+  </Policy>
+  <Policy PolicyId="Student-Self-Service" Version="1.0" RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:permit-overrides">
+    <Target>
+      <AnyOf>
+        <AllOf>
+          <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">student</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="role" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Match>
+        </AllOf>
+      </AnyOf>
+    </Target>
+    <Rule RuleId="R6" Effect="Permit">
+      <Target/>
+      <Condition><Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-is-in"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">self-record</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:3.0:attribute-category:environment" AttributeId="context" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Apply></Condition>
+    </Rule>
+    <Rule RuleId="R7" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R8" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R9" Effect="Deny">
+      <Target>
+        <AnyOf>
+          <AllOf>
+            <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">edit-grade</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action" AttributeId="action" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Match>
+          </AllOf>
+        </AnyOf>
+      </Target>
+    </Rule>
+    <Rule RuleId="R10" Effect="Deny">
+      <Target>
+        <AnyOf>
+          <AllOf>
+            <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">finance</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource" AttributeId="resource" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Match>
+          </AllOf>
+        </AnyOf>
+      </Target>
+    </Rule>
+  </Policy>
+  <Policy PolicyId="Library-Policy" Version="1.0" RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+    <Target>
+      <AnyOf>
+        <AllOf>
+          <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">library</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="dept" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Match>
+        </AllOf>
+      </AnyOf>
+    </Target>
+    <Rule RuleId="R11" Effect="Permit">
+      <Target>
+        <AnyOf>
+          <AllOf>
+            <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">librarian</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="role" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Match>
+          </AllOf>
+        </AnyOf>
+      </Target>
+    </Rule>
+    <Rule RuleId="R12" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R13" Effect="Deny">
+      <Target/>
+      <Condition><Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-is-in"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">overdue</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:3.0:attribute-category:environment" AttributeId="context" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Apply></Condition>
+    </Rule>
+    <Rule RuleId="R14" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R15" Effect="Permit">
+      <Target/>
+    </Rule>
+  </Policy>
+  <Policy PolicyId="Admissions-Policy" Version="1.0" RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:permit-overrides">
+    <Target>
+      <AnyOf>
+        <AllOf>
+          <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">registrar</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="role" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Match>
+        </AllOf>
+      </AnyOf>
+    </Target>
+    <Rule RuleId="R16" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R17" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R18" Effect="Permit">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R19" Effect="Deny">
+      <Target/>
+    </Rule>
+    <Rule RuleId="R20" Effect="Permit">
+      <Target>
+        <AnyOf>
+          <AllOf>
+            <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal"><AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">alumni</AttributeValue><AttributeDesignator Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="role" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/></Match>
+          </AllOf>
+        </AnyOf>
+      </Target>
+    </Rule>
+  </Policy>
+</PolicySet>

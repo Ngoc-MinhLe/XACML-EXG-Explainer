@@ -1,0 +1,22 @@
+{
+ "HACS_lenient": {
+  "enclosing policy value P differs from decision": 624
+ },
+ "HACS_strict": {
+  "enclosing policy value P differs from decision": 2772,
+  "enclosing policy value IndP differs from decision": 2628
+ },
+ "FMS_lenient": {},
+ "FMS_strict": {
+  "enclosing policy value IndP differs from decision": 116626
+ },
+ "SIS_lenient": {
+  "enclosing policy value D differs from decision": 12
+ },
+ "SIS_strict": {
+  "enclosing policy value IndP differs from decision": 48,
+  "enclosing policy value D differs from decision": 24,
+  "enclosing policy value IndD differs from decision": 24,
+  "enclosing policy value IndDP differs from decision": 24
+ }
+}

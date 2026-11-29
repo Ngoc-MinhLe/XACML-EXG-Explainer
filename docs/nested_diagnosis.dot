@@ -1,0 +1,40 @@
+digraph Explanation {
+  graph [bgcolor="white", pad=0.05, nodesep=0.18, ranksep=0.18, splines=polyline];
+  node [shape=plain, fontname="DejaVu Sans"];
+  edge [color="#475569", penwidth=1.25, arrowsize=0.72];
+  request [label=<<TABLE BORDER="1" COLOR="#315986" BGCOLOR="#EDF3FC" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" WIDTH="260">
+    <TR><TD><FONT COLOR="#142F50" POINT-SIZE="12"><B>Request attributes</B></FONT></TD></TR>
+    <TR><TD><FONT COLOR="#142F50" POINT-SIZE="11">role: physician  |  resource-type: record</FONT></TD></TR>
+  </TABLE>>];
+  missing [label=<<TABLE BORDER="1" COLOR="#A55012" BGCOLOR="#FFF0D4" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" WIDTH="168">
+    <TR><TD><FONT COLOR="#71310C" POINT-SIZE="12"><B>Inspect condition r031</B></FONT></TD></TR>
+    <TR><TD><FONT COLOR="#71310C" POINT-SIZE="11">Required location is missing</FONT></TD></TR>
+  </TABLE>>];
+  deny [label=<<TABLE BORDER="1" COLOR="#9B3551" BGCOLOR="#FDECEF" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" WIDTH="155">
+    <TR><TD><FONT COLOR="#701B35" POINT-SIZE="12"><B>Deny rule r031</B></FONT></TD></TR>
+    <TR><TD><FONT COLOR="#701B35" POINT-SIZE="11">Indeterminate{D}</FONT></TD></TR>
+  </TABLE>>];
+  permit [label=<<TABLE BORDER="1" COLOR="#28765C" BGCOLOR="#E1F6EE" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" WIDTH="130">
+    <TR><TD><FONT COLOR="#17513E" POINT-SIZE="12"><B>Permit rule r032</B></FONT></TD></TR>
+    <TR><TD><FONT COLOR="#17513E" POINT-SIZE="11">Permit</FONT></TD></TR>
+  </TABLE>>];
+  policy [label=<<TABLE BORDER="1" COLOR="#695499" BGCOLOR="#F0EAFB" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" WIDTH="252">
+    <TR><TD><FONT COLOR="#4A347A" POINT-SIZE="12"><B>Policy P-03 · deny-overrides</B></FONT></TD></TR>
+    <TR><TD><FONT COLOR="#4A347A" POINT-SIZE="11">Indeterminate{DP}</FONT></TD></TR>
+  </TABLE>>];
+  root [label=<<TABLE BORDER="1" COLOR="#695499" BGCOLOR="#F0EAFB" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" WIDTH="252">
+    <TR><TD><FONT COLOR="#4A347A" POINT-SIZE="12"><B>PolicySet PS-01 · deny-overrides</B></FONT></TD></TR>
+    <TR><TD><FONT COLOR="#4A347A" POINT-SIZE="11">Indeterminate{DP}</FONT></TD></TR>
+  </TABLE>>];
+  decision [label=<<TABLE BORDER="1" COLOR="#15324C" BGCOLOR="#15324C" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" WIDTH="252">
+    <TR><TD><FONT COLOR="#FFFFFF" POINT-SIZE="12"><B>Visible authorization decision</B></FONT></TD></TR>
+    <TR><TD><FONT COLOR="#FFFFFF" POINT-SIZE="11">Indeterminate</FONT></TD></TR>
+  </TABLE>>];
+  {rank=same; deny; permit;}
+  request -> missing [style=invis];
+  missing -> deny [color="#A55012", penwidth=1.6];
+  deny -> policy [color="#9B3551"];
+  permit -> policy [color="#28765C"];
+  policy -> root;
+  root -> decision;
+}

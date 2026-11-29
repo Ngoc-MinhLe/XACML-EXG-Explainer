@@ -1,0 +1,13 @@
+FMS_lenient    simplified requests=  458752 agree=  458752 OK
+FMS_lenient    xacml3     requests=  458752 agree=  458752 OK
+FMS_strict     simplified requests= 1561275 agree= 1561275 OK
+FMS_strict     xacml3     requests= 1561275 agree= 1561275 OK
+HACS_lenient   simplified requests=    3024 agree=    3024 OK
+HACS_lenient   xacml3     requests=    3024 agree=    3024 OK
+HACS_strict    simplified requests=   23040 agree=   23040 OK
+HACS_strict    xacml3     requests=   23040 agree=   23040 OK
+SIS_lenient    simplified requests=     288 agree=     288 OK
+SIS_lenient    xacml3     requests=     288 agree=     288 OK
+SIS_strict     simplified requests=    1260 agree=    1260 OK
+SIS_strict     xacml3     requests=    1260 agree=    1260 OK
+stress: policies=1000 requests=64000 agree=64000 OK

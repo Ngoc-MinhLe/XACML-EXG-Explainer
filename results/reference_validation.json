@@ -1,0 +1,940 @@
+{
+  "engine": "7.1.0",
+  "cases": [
+    {
+      "id": "deny-R17",
+      "policy": "experiments/reference/dual.xml",
+      "request": {
+        "classification": "restricted",
+        "schedule": "open"
+      },
+      "decision": "D",
+      "alternatives": [
+        [
+          "P10/R17"
+        ]
+      ],
+      "leaves": [
+        [
+          "Target(R17)",
+          "Match"
+        ]
+      ],
+      "reason": "Only the classification target matches.",
+      "visibleDecision": "Deny",
+      "observedLeaves": [
+        [
+          "Target(R17)",
+          "Match"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Target",
+            "id": "Target(R17)",
+            "value": "Match"
+          },
+          {
+            "type": "Rule",
+            "id": "R17",
+            "value": "D"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(P10)",
+            "value": "D"
+          },
+          {
+            "type": "Policy",
+            "id": "P10",
+            "value": "D"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "D"
+          }
+        ]
+      ],
+      "administratorText": "Policy P10 [deny-overrides] -> Deny\n  Rule R17 (Effect=Deny) -> Deny  [Target=Match: classification=\"restricted\" matches \"restricted\"]",
+      "passed": true
+    },
+    {
+      "id": "deny-R18",
+      "policy": "experiments/reference/dual.xml",
+      "request": {
+        "classification": "public",
+        "schedule": "closed"
+      },
+      "decision": "D",
+      "alternatives": [
+        [
+          "P10/R18"
+        ]
+      ],
+      "leaves": [
+        [
+          "Target(R18)",
+          "Match"
+        ]
+      ],
+      "reason": "Only the schedule target matches.",
+      "visibleDecision": "Deny",
+      "observedLeaves": [
+        [
+          "Target(R18)",
+          "Match"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Target",
+            "id": "Target(R18)",
+            "value": "Match"
+          },
+          {
+            "type": "Rule",
+            "id": "R18",
+            "value": "D"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(P10)",
+            "value": "D"
+          },
+          {
+            "type": "Policy",
+            "id": "P10",
+            "value": "D"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "D"
+          }
+        ]
+      ],
+      "administratorText": "Policy P10 [deny-overrides] -> Deny\n  Rule R18 (Effect=Deny) -> Deny  [Target=Match: schedule=\"closed\" matches \"closed\"]",
+      "passed": true
+    },
+    {
+      "id": "alternative-denials",
+      "policy": "experiments/reference/dual.xml",
+      "request": {
+        "classification": "restricted",
+        "schedule": "closed"
+      },
+      "decision": "D",
+      "alternatives": [
+        [
+          "P10/R17"
+        ],
+        [
+          "P10/R18"
+        ]
+      ],
+      "leaves": [
+        [
+          "Target(R17)",
+          "Match"
+        ],
+        [
+          "Target(R18)",
+          "Match"
+        ]
+      ],
+      "reason": "Either matching Deny independently supports deny-overrides.",
+      "visibleDecision": "Deny",
+      "observedLeaves": [
+        [
+          "Target(R17)",
+          "Match"
+        ],
+        [
+          "Target(R18)",
+          "Match"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Target",
+            "id": "Target(R17)",
+            "value": "Match"
+          },
+          {
+            "type": "Rule",
+            "id": "R17",
+            "value": "D"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(P10)",
+            "value": "D"
+          },
+          {
+            "type": "Policy",
+            "id": "P10",
+            "value": "D"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "D"
+          }
+        ],
+        [
+          {
+            "type": "Target",
+            "id": "Target(R18)",
+            "value": "Match"
+          },
+          {
+            "type": "Rule",
+            "id": "R18",
+            "value": "D"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(P10)",
+            "value": "D"
+          },
+          {
+            "type": "Policy",
+            "id": "P10",
+            "value": "D"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "D"
+          }
+        ]
+      ],
+      "administratorText": "Policy P10 [deny-overrides] -> Deny\n  2 alternative causes (each is sufficient on its own): {R17} or {R18}\n  Rule R17 (Effect=Deny) -> Deny  [Target=Match: classification=\"restricted\" matches \"restricted\"]\n  Rule R18 (Effect=Deny) -> Deny  [Target=Match: schedule=\"closed\" matches \"closed\"]",
+      "passed": true
+    },
+    {
+      "id": "not-applicable",
+      "policy": "experiments/reference/dual.xml",
+      "request": {
+        "classification": "public",
+        "schedule": "open"
+      },
+      "decision": "NA",
+      "alternatives": [],
+      "leaves": [
+        [
+          "Target(R17)",
+          "NoMatch"
+        ],
+        [
+          "Target(R18)",
+          "NoMatch"
+        ]
+      ],
+      "reason": "Both rule targets fail.",
+      "visibleDecision": "NotApplicable",
+      "observedLeaves": [
+        [
+          "Target(R17)",
+          "NoMatch"
+        ],
+        [
+          "Target(R18)",
+          "NoMatch"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Target",
+            "id": "Target(R17)",
+            "value": "NoMatch"
+          },
+          {
+            "type": "Rule",
+            "id": "R17",
+            "value": "NA"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(P10)",
+            "value": "NA"
+          },
+          {
+            "type": "Policy",
+            "id": "P10",
+            "value": "NA"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "NA"
+          }
+        ],
+        [
+          {
+            "type": "Target",
+            "id": "Target(R18)",
+            "value": "NoMatch"
+          },
+          {
+            "type": "Rule",
+            "id": "R18",
+            "value": "NA"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(P10)",
+            "value": "NA"
+          },
+          {
+            "type": "Policy",
+            "id": "P10",
+            "value": "NA"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "NA"
+          }
+        ]
+      ],
+      "administratorText": "Policy P10 [deny-overrides] -> NotApplicable\n  Rule R17 (Effect=Deny) -> NotApplicable  [Target=NoMatch: classification=\"public\" does not match \"restricted\"]\n  Rule R18 (Effect=Deny) -> NotApplicable  [Target=NoMatch: schedule=\"open\" does not match \"closed\"]",
+      "passed": true
+    },
+    {
+      "id": "first-indeterminate",
+      "policy": "experiments/reference/first.xml",
+      "request": {},
+      "decision": "IndD",
+      "alternatives": [
+        [
+          "root/A/ad"
+        ]
+      ],
+      "leaves": [
+        [
+          "Condition(ad)",
+          "Ind"
+        ]
+      ],
+      "skipped": [
+        "root/A/ap"
+      ],
+      "reason": "The missing location yields the first non-NotApplicable outcome, before the unconditional Permit.",
+      "visibleDecision": "Indeterminate",
+      "observedLeaves": [
+        [
+          "Condition(ad)",
+          "Ind"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Condition",
+            "id": "Condition(ad)",
+            "value": "Ind"
+          },
+          {
+            "type": "Rule",
+            "id": "ad",
+            "value": "IndD"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "first-applicable(A)",
+            "value": "IndD"
+          },
+          {
+            "type": "Policy",
+            "id": "A",
+            "value": "IndD"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(root)",
+            "value": "IndD"
+          },
+          {
+            "type": "PolicySet",
+            "id": "root",
+            "value": "IndD"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "IndD"
+          }
+        ]
+      ],
+      "administratorText": "PolicySet root [deny-overrides] -> Indeterminate{D}\n  Policy A [first-applicable] -> Indeterminate{D}\n    Rule ad (Effect=Deny) -> Indeterminate{D}  [Condition=Ind: location is missing (MustBePresent)]\n    also applicable but not decisive under first-applicable: Rule ap (Permit, after the first applicable child)",
+      "passed": true
+    },
+    {
+      "id": "first-permit",
+      "policy": "experiments/reference/first.xml",
+      "request": {
+        "location": "off-site"
+      },
+      "decision": "P",
+      "alternatives": [
+        [
+          "root/A/ap"
+        ]
+      ],
+      "leaves": [
+        [
+          "ap",
+          "P"
+        ]
+      ],
+      "reason": "The first condition is false; the later unconditional Permit is selected.",
+      "visibleDecision": "Permit",
+      "observedLeaves": [
+        [
+          "ap",
+          "P"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Rule",
+            "id": "ap",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "first-applicable(A)",
+            "value": "P"
+          },
+          {
+            "type": "Policy",
+            "id": "A",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(root)",
+            "value": "P"
+          },
+          {
+            "type": "PolicySet",
+            "id": "root",
+            "value": "P"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "P"
+          }
+        ]
+      ],
+      "administratorText": "PolicySet root [deny-overrides] -> Permit\n  Policy A [first-applicable] -> Permit\n    Rule ap (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+      "passed": true
+    },
+    {
+      "id": "nested-override",
+      "policy": "policies/examples/cross_branch_certificate.xml",
+      "request": {
+        "location": "on-site"
+      },
+      "decision": "D",
+      "alternatives": [
+        [
+          "root/A/ad"
+        ]
+      ],
+      "leaves": [
+        [
+          "Condition(ad)",
+          "True"
+        ]
+      ],
+      "overridden": [
+        "B"
+      ],
+      "reason": "A yields Deny and B yields Permit. The parent deny-overrides selects A.",
+      "visibleDecision": "Deny",
+      "observedLeaves": [
+        [
+          "Condition(ad)",
+          "True"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Condition",
+            "id": "Condition(ad)",
+            "value": "True"
+          },
+          {
+            "type": "Rule",
+            "id": "ad",
+            "value": "D"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(A)",
+            "value": "D"
+          },
+          {
+            "type": "Policy",
+            "id": "A",
+            "value": "D"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(root)",
+            "value": "D"
+          },
+          {
+            "type": "PolicySet",
+            "id": "root",
+            "value": "D"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "D"
+          }
+        ]
+      ],
+      "administratorText": "PolicySet root [deny-overrides] -> Deny\n  Policy A [deny-overrides] -> Deny\n    Rule ad (Effect=Deny) -> Deny  [Condition=True: location=[\"on-site\"]]\n    also applicable but not decisive under deny-overrides: Rule ap (Permit)\n  also applicable but not decisive under deny-overrides: Policy B (Permit)",
+      "passed": true
+    },
+    {
+      "id": "cross-branch-certificate",
+      "policy": "policies/examples/cross_branch_certificate.xml",
+      "request": {},
+      "decision": "IndDP",
+      "alternatives": [
+        [
+          "root/A/ad",
+          "root/A/ap"
+        ]
+      ],
+      "leaves": [
+        [
+          "Condition(ad)",
+          "Ind"
+        ],
+        [
+          "ap",
+          "P"
+        ]
+      ],
+      "overridden": [
+        "B"
+      ],
+      "certificates": [
+        [
+          "root",
+          "root/A",
+          "root/A/ad",
+          "root/A/ap"
+        ],
+        [
+          "root",
+          "root/A",
+          "root/A/ad",
+          "root/B",
+          "root/B/bp"
+        ]
+      ],
+      "reason": "Actual A yields Indeterminate{DP}. Under retention, either Permit can combine with ad to preserve Indeterminate{DP}.",
+      "visibleDecision": "Indeterminate",
+      "observedLeaves": [
+        [
+          "Condition(ad)",
+          "Ind"
+        ],
+        [
+          "ap",
+          "P"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Condition",
+            "id": "Condition(ad)",
+            "value": "Ind"
+          },
+          {
+            "type": "Rule",
+            "id": "ad",
+            "value": "IndD"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(A)",
+            "value": "IndDP"
+          },
+          {
+            "type": "Policy",
+            "id": "A",
+            "value": "IndDP"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(root)",
+            "value": "IndDP"
+          },
+          {
+            "type": "PolicySet",
+            "id": "root",
+            "value": "IndDP"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "IndDP"
+          }
+        ],
+        [
+          {
+            "type": "Rule",
+            "id": "ap",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(A)",
+            "value": "IndDP"
+          },
+          {
+            "type": "Policy",
+            "id": "A",
+            "value": "IndDP"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(root)",
+            "value": "IndDP"
+          },
+          {
+            "type": "PolicySet",
+            "id": "root",
+            "value": "IndDP"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "IndDP"
+          }
+        ]
+      ],
+      "administratorText": "PolicySet root [deny-overrides] -> Indeterminate{DP}\n  Policy A [deny-overrides] -> Indeterminate{DP}\n    Rule ad (Effect=Deny) -> Indeterminate{D}  [Condition=Ind: location is missing (MustBePresent)]\n    Rule ap (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n  also applicable but not decisive under deny-overrides: Policy B (Permit)",
+      "passed": true
+    },
+    {
+      "id": "administrator-diagnosis",
+      "policy": "policies/examples/nested_example_xacml3.xml",
+      "request": {
+        "role": "physician",
+        "resource-type": "record"
+      },
+      "decision": "IndDP",
+      "alternatives": [
+        [
+          "PS-01/P-03/r031",
+          "PS-01/P-03/r032"
+        ]
+      ],
+      "leaves": [
+        [
+          "Condition(r031)",
+          "Ind"
+        ],
+        [
+          "r032",
+          "P"
+        ]
+      ],
+      "overridden": [
+        "PS-02"
+      ],
+      "textIncludes": [
+        "location is missing"
+      ],
+      "reason": "The missing location makes the Deny rule r031 indeterminate; r032 supplies Permit.",
+      "visibleDecision": "Indeterminate",
+      "observedLeaves": [
+        [
+          "Target(P-03)",
+          "Match"
+        ],
+        [
+          "Condition(r031)",
+          "Ind"
+        ],
+        [
+          "r032",
+          "P"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Target",
+            "id": "Target(P-03)",
+            "value": "Match"
+          },
+          {
+            "type": "Policy",
+            "id": "P-03",
+            "value": "IndDP"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(PS-01)",
+            "value": "IndDP"
+          },
+          {
+            "type": "PolicySet",
+            "id": "PS-01",
+            "value": "IndDP"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "IndDP"
+          }
+        ],
+        [
+          {
+            "type": "Condition",
+            "id": "Condition(r031)",
+            "value": "Ind"
+          },
+          {
+            "type": "Rule",
+            "id": "r031",
+            "value": "IndD"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(P-03)",
+            "value": "IndDP"
+          },
+          {
+            "type": "Policy",
+            "id": "P-03",
+            "value": "IndDP"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(PS-01)",
+            "value": "IndDP"
+          },
+          {
+            "type": "PolicySet",
+            "id": "PS-01",
+            "value": "IndDP"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "IndDP"
+          }
+        ],
+        [
+          {
+            "type": "Rule",
+            "id": "r032",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(P-03)",
+            "value": "IndDP"
+          },
+          {
+            "type": "Policy",
+            "id": "P-03",
+            "value": "IndDP"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(PS-01)",
+            "value": "IndDP"
+          },
+          {
+            "type": "PolicySet",
+            "id": "PS-01",
+            "value": "IndDP"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "IndDP"
+          }
+        ]
+      ],
+      "administratorText": "PolicySet PS-01 [deny-overrides] -> Indeterminate{DP}\n  Policy P-03 [deny-overrides] -> Indeterminate{DP}  (Target=Match: resource-type=\"record\" matches \"record\")\n    Rule r031 (Effect=Deny) -> Indeterminate{D}  [Condition=Ind: location is missing (MustBePresent)]\n    Rule r032 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n  also applicable but not decisive under deny-overrides: PolicySet PS-02 (Permit)",
+      "passed": true
+    },
+    {
+      "id": "administrator-remediation",
+      "policy": "policies/examples/nested_example_xacml3.xml",
+      "request": {
+        "role": "physician",
+        "resource-type": "record",
+        "location": "on-site",
+        "clearance": "4"
+      },
+      "decision": "P",
+      "alternatives": [
+        [
+          "PS-01/PS-02/P-21/r211"
+        ],
+        [
+          "PS-01/P-03/r032"
+        ]
+      ],
+      "leaves": [
+        [
+          "Target(r211)",
+          "Match"
+        ],
+        [
+          "r032",
+          "P"
+        ]
+      ],
+      "reason": "Both Permit branches independently support the root Permit after the missing attributes are supplied.",
+      "visibleDecision": "Permit",
+      "observedLeaves": [
+        [
+          "Target(r211)",
+          "Match"
+        ],
+        [
+          "Target(P-03)",
+          "Match"
+        ],
+        [
+          "r032",
+          "P"
+        ]
+      ],
+      "paths": [
+        [
+          {
+            "type": "Target",
+            "id": "Target(r211)",
+            "value": "Match"
+          },
+          {
+            "type": "Rule",
+            "id": "r211",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "first-applicable(P-21)",
+            "value": "P"
+          },
+          {
+            "type": "Policy",
+            "id": "P-21",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "permit-overrides(PS-02)",
+            "value": "P"
+          },
+          {
+            "type": "PolicySet",
+            "id": "PS-02",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(PS-01)",
+            "value": "P"
+          },
+          {
+            "type": "PolicySet",
+            "id": "PS-01",
+            "value": "P"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "P"
+          }
+        ],
+        [
+          {
+            "type": "Target",
+            "id": "Target(P-03)",
+            "value": "Match"
+          },
+          {
+            "type": "Policy",
+            "id": "P-03",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(PS-01)",
+            "value": "P"
+          },
+          {
+            "type": "PolicySet",
+            "id": "PS-01",
+            "value": "P"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "P"
+          }
+        ],
+        [
+          {
+            "type": "Rule",
+            "id": "r032",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(P-03)",
+            "value": "P"
+          },
+          {
+            "type": "Policy",
+            "id": "P-03",
+            "value": "P"
+          },
+          {
+            "type": "CombiningAlg",
+            "id": "deny-overrides(PS-01)",
+            "value": "P"
+          },
+          {
+            "type": "PolicySet",
+            "id": "PS-01",
+            "value": "P"
+          },
+          {
+            "type": "Decision",
+            "id": "Decision",
+            "value": "P"
+          }
+        ]
+      ],
+      "administratorText": "PolicySet PS-01 [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {PS-02} or {P-03}\n  PolicySet PS-02 [permit-overrides] -> Permit\n    Policy P-21 [first-applicable] -> Permit\n      Rule r211 (Effect=Permit) -> Permit  [Target=Match: role=\"physician\" matches \"physician\"]\n      also applicable but not decisive under first-applicable: Rule r212 (Deny, after the first applicable child)\n  Policy P-03 [deny-overrides] -> Permit  (Target=Match: resource-type=\"record\" matches \"record\")\n    Rule r032 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+      "passed": true
+    }
+  ]
+}

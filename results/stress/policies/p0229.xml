@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Policy xmlns="urn:oasis:names:tc:xacml:3.0:core:schema:wd-17" PolicyId="n0" Version="1.0" RuleCombiningAlgId="urn:oasis:names:tc:xacml:1.0:rule-combining-algorithm:first-applicable"><Target/><Rule RuleId="n1" Effect="Deny"><Target/></Rule><Rule RuleId="n2" Effect="Deny"><Target/></Rule><Rule RuleId="n3" Effect="Permit"><Target/></Rule><Rule RuleId="n4" Effect="Deny"><Target/></Rule></Policy>

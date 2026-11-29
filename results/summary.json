@@ -1,0 +1,614 @@
+{
+  "env": {
+    "node": "v24.22.3",
+    "platform": "Linux 6.18.57 x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cores": 9,
+    "memGB": 10,
+    "engine": "7.1.0",
+    "date": "2026-11-29T02:03:16.175Z",
+    "wallclock_s": 341.227,
+    "quick": false
+  },
+  "results": [
+    {
+      "dataset": "HACS",
+      "mode": "lenient",
+      "rootCombiningAlgorithm": "deny-overrides",
+      "policyHash": "d4039d4a717ac6dd",
+      "exgNodes": 54,
+      "exgStructEdges": 52,
+      "exgEvalEdges": 53,
+      "rules": 25,
+      "attributes": "action:3 context:4 dept:3 mode:2 resource:3 role:7 zone:2",
+      "requests": 3024,
+      "outcomes": {
+        "P": 540,
+        "D": 2484,
+        "NA": 0,
+        "IndD": 0,
+        "IndP": 0,
+        "IndDP": 0
+      },
+      "explained": 3024,
+      "altsChecked": 5724,
+      "altsSufficient": 5724,
+      "altsMinimal": 5724,
+      "requestsAllValid": 3024,
+      "requestsAltTruncated": 0,
+      "altCountHist": {
+        "1": 1404,
+        "2-3": 1341,
+        "4-10": 279,
+        ">10": 0
+      },
+      "altCountMax": 8,
+      "algorithmsOnExplanation": {
+        "deny-overrides": 3024,
+        "permit-overrides": 324
+      },
+      "b2_applicableRules_contradicting": 2676,
+      "b3_firstMatching_sufficient": 3024,
+      "b3_firstMatching_valid": 2400,
+      "b3_defined": 3024,
+      "exhaustive": true,
+      "requestSpace": 3024,
+      "largestExplanation": {
+        "request": {
+          "action": "inject",
+          "context": [],
+          "dept": "admin",
+          "mode": "emergency",
+          "resource": "billing",
+          "role": "nurse",
+          "zone": "__other__"
+        },
+        "decision": "P",
+        "paths": 10,
+        "nodes": 21,
+        "evaluate_us": 25.488,
+        "explain_us": 311.82
+      },
+      "pathsPerRequest": {
+        "mean": 2.17,
+        "median": 2,
+        "p95": 6,
+        "max": 10
+      },
+      "pathLength": {
+        "mean": 6.48,
+        "min": 5,
+        "max": 7
+      },
+      "explanationNodes": {
+        "mean": 8.95,
+        "max": 21
+      },
+      "whyNotLeaves": null,
+      "baselineTraceNodes": {
+        "mean": 28.29,
+        "max": 41
+      },
+      "applicableRules": {
+        "mean": 5.21,
+        "max": 12
+      },
+      "timeBuildEXG_us": {
+        "median": 6.1
+      },
+      "timeEvaluate_us": {
+        "median": 4.14,
+        "p95": 8.85,
+        "max": 1060.64
+      },
+      "timeExplain_us": {
+        "median": 19.42,
+        "p95": 83.69,
+        "max": 3543.2
+      },
+      "timePerRequest_us": {
+        "median": 24.7,
+        "p95": 102.38,
+        "max": 3548.35
+      }
+    },
+    {
+      "dataset": "HACS",
+      "mode": "strict",
+      "rootCombiningAlgorithm": "deny-overrides",
+      "policyHash": "d4039d4a717ac6dd",
+      "exgNodes": 54,
+      "exgStructEdges": 52,
+      "exgEvalEdges": 53,
+      "rules": 25,
+      "attributes": "action:4 context:5 dept:4 mode:3 resource:4 role:8 zone:3",
+      "requests": 23040,
+      "outcomes": {
+        "P": 1920,
+        "D": 16128,
+        "NA": 0,
+        "IndD": 0,
+        "IndP": 0,
+        "IndDP": 4992
+      },
+      "explained": 23040,
+      "altsChecked": 47488,
+      "altsSufficient": 47488,
+      "altsMinimal": 47488,
+      "requestsAllValid": 23040,
+      "requestsAltTruncated": 0,
+      "altCountHist": {
+        "1": 11904,
+        "2-3": 8512,
+        "4-10": 2232,
+        ">10": 392
+      },
+      "altCountMax": 15,
+      "algorithmsOnExplanation": {
+        "deny-overrides": 23040,
+        "permit-overrides": 2208
+      },
+      "b2_applicableRules_contradicting": 17040,
+      "b3_firstMatching_sufficient": 15420,
+      "b3_firstMatching_valid": 12648,
+      "b3_defined": 18048,
+      "exhaustive": true,
+      "requestSpace": 23040,
+      "largestExplanation": {
+        "request": {
+          "action": "inject",
+          "context": [
+            "assigned-patient"
+          ],
+          "dept": "admin",
+          "mode": "emergency",
+          "resource": "billing"
+        },
+        "decision": "IndDP",
+        "paths": 19,
+        "nodes": 39,
+        "evaluate_us": 36.14,
+        "explain_us": 135.332
+      },
+      "pathsPerRequest": {
+        "mean": 2.63,
+        "median": 2,
+        "p95": 10,
+        "max": 19
+      },
+      "pathLength": {
+        "mean": 6.41,
+        "min": 5,
+        "max": 7
+      },
+      "explanationNodes": {
+        "mean": 9.67,
+        "max": 39
+      },
+      "whyNotLeaves": null,
+      "baselineTraceNodes": {
+        "mean": 32.25,
+        "max": 54
+      },
+      "applicableRules": {
+        "mean": 7.83,
+        "max": 25
+      },
+      "timeBuildEXG_us": {
+        "median": 4.13
+      },
+      "timeEvaluate_us": {
+        "median": 11.91,
+        "p95": 45.93,
+        "max": 2760.02
+      },
+      "timeExplain_us": {
+        "median": 15.66,
+        "p95": 93.69,
+        "max": 5074.09
+      },
+      "timePerRequest_us": {
+        "median": 28.57,
+        "p95": 135.76,
+        "max": 5621.82
+      }
+    },
+    {
+      "dataset": "FMS",
+      "mode": "lenient",
+      "rootCombiningAlgorithm": "deny-overrides",
+      "policyHash": "1b6674eeceade5ef",
+      "exgNodes": 70,
+      "exgStructEdges": 68,
+      "exgEvalEdges": 69,
+      "rules": 30,
+      "attributes": "action:8 context:256 mode:2 origin:2 role:14 zone:4",
+      "requests": 458752,
+      "outcomes": {
+        "P": 397952,
+        "D": 60800,
+        "NA": 0,
+        "IndD": 0,
+        "IndP": 0,
+        "IndDP": 0
+      },
+      "explained": 458752,
+      "altsChecked": 934784,
+      "altsSufficient": 934784,
+      "altsMinimal": 934784,
+      "requestsAllValid": 458752,
+      "requestsAltTruncated": 0,
+      "altCountHist": {
+        "1": 122752,
+        "2-3": 319616,
+        "4-10": 16384,
+        ">10": 0
+      },
+      "altCountMax": 4,
+      "algorithmsOnExplanation": {
+        "deny-overrides": 458752,
+        "permit-overrides": 458752
+      },
+      "b2_applicableRules_contradicting": 441056,
+      "b3_firstMatching_sufficient": 458752,
+      "b3_firstMatching_valid": 458752,
+      "b3_defined": 458752,
+      "exhaustive": true,
+      "requestSpace": 458752,
+      "largestExplanation": {
+        "request": {
+          "action": "archive",
+          "context": [],
+          "mode": "emergency",
+          "origin": "external",
+          "role": "admin",
+          "zone": "engineering"
+        },
+        "decision": "P",
+        "paths": 5,
+        "nodes": 15,
+        "evaluate_us": 12.547,
+        "explain_us": 47.771
+      },
+      "pathsPerRequest": {
+        "mean": 2.5,
+        "median": 2,
+        "p95": 4,
+        "max": 5
+      },
+      "pathLength": {
+        "mean": 6.28,
+        "min": 5,
+        "max": 7
+      },
+      "explanationNodes": {
+        "mean": 9.32,
+        "max": 15
+      },
+      "whyNotLeaves": null,
+      "baselineTraceNodes": {
+        "mean": 38.5,
+        "max": 49
+      },
+      "applicableRules": {
+        "mean": 4.58,
+        "max": 10
+      },
+      "timeBuildEXG_us": {
+        "median": 19.51
+      },
+      "timeEvaluate_us": {
+        "median": 5.08,
+        "p95": 7.07,
+        "max": 82115.7
+      },
+      "timeExplain_us": {
+        "median": 16.2,
+        "p95": 31.65,
+        "max": 18446.86
+      },
+      "timePerRequest_us": {
+        "median": 21.06,
+        "p95": 44.15,
+        "max": 83916.72
+      }
+    },
+    {
+      "dataset": "FMS",
+      "mode": "strict",
+      "rootCombiningAlgorithm": "deny-overrides",
+      "policyHash": "1b6674eeceade5ef",
+      "exgNodes": 70,
+      "exgStructEdges": 68,
+      "exgEvalEdges": 69,
+      "rules": 30,
+      "attributes": "action:9 context:257 mode:3 origin:3 role:15 zone:5",
+      "requests": 1561275,
+      "outcomes": {
+        "P": 1156853,
+        "D": 119616,
+        "NA": 0,
+        "IndD": 0,
+        "IndP": 0,
+        "IndDP": 284806
+      },
+      "explained": 1561275,
+      "altsChecked": 3488403,
+      "altsSufficient": 3488403,
+      "altsMinimal": 3488403,
+      "requestsAllValid": 1561275,
+      "requestsAltTruncated": 0,
+      "altCountHist": {
+        "1": 506921,
+        "2-3": 898622,
+        "4-10": 148820,
+        ">10": 6912
+      },
+      "altCountMax": 21,
+      "algorithmsOnExplanation": {
+        "deny-overrides": 1561275,
+        "permit-overrides": 1561275
+      },
+      "b2_applicableRules_contradicting": 1229748,
+      "b3_firstMatching_sufficient": 1159843,
+      "b3_firstMatching_valid": 1159843,
+      "b3_defined": 1276469,
+      "exhaustive": true,
+      "requestSpace": 1561275,
+      "largestExplanation": {
+        "request": {},
+        "decision": "IndDP",
+        "paths": 22,
+        "nodes": 49,
+        "evaluate_us": 177.345,
+        "explain_us": 149.199
+      },
+      "pathsPerRequest": {
+        "mean": 2.83,
+        "median": 2,
+        "p95": 7,
+        "max": 22
+      },
+      "pathLength": {
+        "mean": 6.31,
+        "min": 5,
+        "max": 7
+      },
+      "explanationNodes": {
+        "mean": 10.05,
+        "max": 49
+      },
+      "whyNotLeaves": null,
+      "baselineTraceNodes": {
+        "mean": 44.8,
+        "max": 70
+      },
+      "applicableRules": {
+        "mean": 6.03,
+        "max": 30
+      },
+      "timeBuildEXG_us": {
+        "median": 19.16
+      },
+      "timeEvaluate_us": {
+        "median": 9.04,
+        "p95": 54.47,
+        "max": 76355.58
+      },
+      "timeExplain_us": {
+        "median": 19.72,
+        "p95": 74.76,
+        "max": 220165.94
+      },
+      "timePerRequest_us": {
+        "median": 31.74,
+        "p95": 130.6,
+        "max": 220210.39
+      }
+    },
+    {
+      "dataset": "SIS",
+      "mode": "lenient",
+      "rootCombiningAlgorithm": "permit-overrides",
+      "policyHash": "4c4e1f52c1b2d4ef",
+      "exgNodes": 42,
+      "exgStructEdges": 40,
+      "exgEvalEdges": 41,
+      "rules": 20,
+      "attributes": "action:3 context:4 dept:2 resource:2 role:6",
+      "requests": 288,
+      "outcomes": {
+        "P": 180,
+        "D": 36,
+        "NA": 72,
+        "IndD": 0,
+        "IndP": 0,
+        "IndDP": 0
+      },
+      "explained": 216,
+      "altsChecked": 720,
+      "altsSufficient": 720,
+      "altsMinimal": 720,
+      "requestsAllValid": 216,
+      "requestsAltTruncated": 0,
+      "altCountHist": {
+        "1": 36,
+        "2-3": 96,
+        "4-10": 84,
+        ">10": 0
+      },
+      "altCountMax": 7,
+      "algorithmsOnExplanation": {
+        "permit-overrides": 216,
+        "deny-overrides": 108
+      },
+      "b2_applicableRules_contradicting": 144,
+      "b3_firstMatching_sufficient": 216,
+      "b3_firstMatching_valid": 204,
+      "b3_defined": 216,
+      "exhaustive": true,
+      "requestSpace": 288,
+      "largestExplanation": {
+        "request": {
+          "action": "delete-user",
+          "context": [],
+          "dept": "library",
+          "resource": "finance",
+          "role": "professor"
+        },
+        "decision": "P",
+        "paths": 9,
+        "nodes": 16,
+        "evaluate_us": 8.525,
+        "explain_us": 142.748
+      },
+      "pathsPerRequest": {
+        "mean": 4.38,
+        "median": 4,
+        "p95": 8,
+        "max": 9
+      },
+      "pathLength": {
+        "mean": 5.63,
+        "min": 5,
+        "max": 7
+      },
+      "explanationNodes": {
+        "mean": 10.38,
+        "max": 16
+      },
+      "whyNotLeaves": {
+        "mean": 4,
+        "max": 4
+      },
+      "baselineTraceNodes": {
+        "mean": 18.83,
+        "max": 28
+      },
+      "applicableRules": {
+        "mean": 3.78,
+        "max": 9
+      },
+      "timeBuildEXG_us": {
+        "median": 12.08
+      },
+      "timeEvaluate_us": {
+        "median": 5.49,
+        "p95": 9.05,
+        "max": 81.25
+      },
+      "timeExplain_us": {
+        "median": 28.11,
+        "p95": 125.01,
+        "max": 956.69
+      },
+      "timePerRequest_us": {
+        "median": 34.79,
+        "p95": 151.27,
+        "max": 963.83
+      }
+    },
+    {
+      "dataset": "SIS",
+      "mode": "strict",
+      "rootCombiningAlgorithm": "permit-overrides",
+      "policyHash": "4c4e1f52c1b2d4ef",
+      "exgNodes": 42,
+      "exgStructEdges": 40,
+      "exgEvalEdges": 41,
+      "rules": 20,
+      "attributes": "action:4 context:5 dept:3 resource:3 role:7",
+      "requests": 1260,
+      "outcomes": {
+        "P": 636,
+        "D": 72,
+        "NA": 180,
+        "IndD": 72,
+        "IndP": 156,
+        "IndDP": 144
+      },
+      "explained": 1080,
+      "altsChecked": 4152,
+      "altsSufficient": 4152,
+      "altsMinimal": 4152,
+      "requestsAllValid": 1080,
+      "requestsAltTruncated": 0,
+      "altCountHist": {
+        "1": 180,
+        "2-3": 468,
+        "4-10": 408,
+        ">10": 24
+      },
+      "altCountMax": 13,
+      "algorithmsOnExplanation": {
+        "permit-overrides": 1080,
+        "deny-overrides": 552
+      },
+      "b2_applicableRules_contradicting": 564,
+      "b3_firstMatching_sufficient": 624,
+      "b3_firstMatching_valid": 588,
+      "b3_defined": 708,
+      "exhaustive": true,
+      "requestSpace": 1260,
+      "largestExplanation": {
+        "request": {
+          "action": "delete-user",
+          "context": [
+            "self-record"
+          ],
+          "resource": "finance"
+        },
+        "decision": "IndP",
+        "paths": 17,
+        "nodes": 29,
+        "evaluate_us": 32.516,
+        "explain_us": 103.334
+      },
+      "pathsPerRequest": {
+        "mean": 5.12,
+        "median": 4,
+        "p95": 14,
+        "max": 17
+      },
+      "pathLength": {
+        "mean": 5.74,
+        "min": 5,
+        "max": 7
+      },
+      "explanationNodes": {
+        "mean": 11.46,
+        "max": 29
+      },
+      "whyNotLeaves": {
+        "mean": 4,
+        "max": 4
+      },
+      "baselineTraceNodes": {
+        "mean": 22.9,
+        "max": 42
+      },
+      "applicableRules": {
+        "mean": 6.24,
+        "max": 20
+      },
+      "timeBuildEXG_us": {
+        "median": 3.92
+      },
+      "timeEvaluate_us": {
+        "median": 7.89,
+        "p95": 39.95,
+        "max": 851.62
+      },
+      "timeExplain_us": {
+        "median": 23.41,
+        "p95": 94.7,
+        "max": 332.95
+      },
+      "timePerRequest_us": {
+        "median": 32.04,
+        "p95": 134.66,
+        "max": 881.89
+      }
+    }
+  ]
+}

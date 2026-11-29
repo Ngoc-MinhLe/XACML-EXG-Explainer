@@ -1,0 +1,7 @@
+HACS/lenient: 3024 requests, outcomes {"P":540,"D":2484,"NA":0,"IndD":0,"IndP":0,"IndDP":0}, valid 3024/3024, alts 5724/5724 sufficient, 5724 minimal
+HACS/strict: 23040 requests, outcomes {"P":1920,"D":16128,"NA":0,"IndD":0,"IndP":0,"IndDP":4992}, valid 23040/23040, alts 47488/47488 sufficient, 47488 minimal
+FMS/lenient: 458752 requests, outcomes {"P":397952,"D":60800,"NA":0,"IndD":0,"IndP":0,"IndDP":0}, valid 458752/458752, alts 934784/934784 sufficient, 934784 minimal
+FMS/strict: 1561275 requests, outcomes {"P":1156853,"D":119616,"NA":0,"IndD":0,"IndP":0,"IndDP":284806}, valid 1561275/1561275, alts 3488403/3488403 sufficient, 3488403 minimal
+SIS/lenient: 288 requests, outcomes {"P":180,"D":36,"NA":72,"IndD":0,"IndP":0,"IndDP":0}, valid 216/216, alts 720/720 sufficient, 720 minimal
+SIS/strict: 1260 requests, outcomes {"P":636,"D":72,"NA":180,"IndD":72,"IndP":156,"IndDP":144}, valid 1080/1080, alts 4152/4152 sufficient, 4152 minimal
+env {"node":"v24.22.3","platform":"Linux 6.18.57 x64","cpu":"INTEL(R) XEON(R) PLATINUM 8573C","cores":9,"memGB":10,"engine":"7.1.0","date":"2026-11-29T02:03:16.175Z","wallclock_s":341.227,"quick":false}

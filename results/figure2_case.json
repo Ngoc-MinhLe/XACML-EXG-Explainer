@@ -1,0 +1,92 @@
+{
+  "engine": "7.1.0",
+  "policy": "policies/original/example_policy.xml",
+  "cases": [
+    {
+      "id": "deny",
+      "request": {
+        "role": "staff",
+        "resource": "confidential"
+      },
+      "decision": "D",
+      "rule": "DenyConfidential",
+      "leaf": "Condition(DenyConfidential)",
+      "value": "True",
+      "test": "resource = confidential",
+      "excluded": "PermitAdmin",
+      "inactive": "Target: NoMatch",
+      "policy": "policies/original/example_policy.xml",
+      "visibleDecision": "Deny",
+      "path": [
+        {
+          "type": "Condition",
+          "id": "Condition(DenyConfidential)",
+          "value": "True"
+        },
+        {
+          "type": "Rule",
+          "id": "DenyConfidential",
+          "value": "D"
+        },
+        {
+          "type": "CombiningAlg",
+          "id": "deny-overrides(example-policy)",
+          "value": "D"
+        },
+        {
+          "type": "Policy",
+          "id": "example-policy",
+          "value": "D"
+        },
+        {
+          "type": "Decision",
+          "id": "Decision",
+          "value": "D"
+        }
+      ]
+    },
+    {
+      "id": "permit",
+      "request": {
+        "role": "admin",
+        "resource": "public"
+      },
+      "decision": "P",
+      "rule": "PermitAdmin",
+      "leaf": "Target(PermitAdmin)",
+      "value": "Match",
+      "test": "role = admin",
+      "excluded": "DenyConfidential",
+      "inactive": "Condition: False",
+      "policy": "policies/original/example_policy.xml",
+      "visibleDecision": "Permit",
+      "path": [
+        {
+          "type": "Target",
+          "id": "Target(PermitAdmin)",
+          "value": "Match"
+        },
+        {
+          "type": "Rule",
+          "id": "PermitAdmin",
+          "value": "P"
+        },
+        {
+          "type": "CombiningAlg",
+          "id": "deny-overrides(example-policy)",
+          "value": "P"
+        },
+        {
+          "type": "Policy",
+          "id": "example-policy",
+          "value": "P"
+        },
+        {
+          "type": "Decision",
+          "id": "Decision",
+          "value": "P"
+        }
+      ]
+    }
+  ]
+}

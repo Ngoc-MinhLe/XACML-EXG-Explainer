@@ -1,0 +1,254 @@
+{
+  "engine": "7.1.0",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "platform": "Linux 6.18.57 x64",
+  "workLimit": 100000,
+  "warmupRequests": 512,
+  "stress": {
+    "statuses": {
+      "complete": 38668,
+      "why-not": 25332,
+      "work-limit": 0
+    },
+    "sets": 67967,
+    "maxSets": 26,
+    "latencyUs": {
+      "samples": 38668,
+      "median": 6.327000000055705,
+      "p95": 41.568999999981315,
+      "max": 5732.211000000007
+    }
+  },
+  "corpusSamples": [
+    {
+      "dataset": "FMS",
+      "mode": "lenient",
+      "requests": 20,
+      "statuses": {
+        "complete": 20,
+        "why-not": 0,
+        "work-limit": 0
+      },
+      "sets": 48,
+      "maxSets": 4,
+      "latencyUs": {
+        "samples": 20,
+        "median": 17.020000000002256,
+        "p95": 68.96500000016204,
+        "max": 769.8530000000119
+      }
+    },
+    {
+      "dataset": "FMS",
+      "mode": "strict",
+      "requests": 20,
+      "statuses": {
+        "complete": 20,
+        "why-not": 0,
+        "work-limit": 0
+      },
+      "sets": 83,
+      "maxSets": 17,
+      "latencyUs": {
+        "samples": 20,
+        "median": 22.671999999829495,
+        "p95": 75.37700000011682,
+        "max": 84.47000000001026
+      }
+    },
+    {
+      "dataset": "HACS",
+      "mode": "lenient",
+      "requests": 20,
+      "statuses": {
+        "complete": 20,
+        "why-not": 0,
+        "work-limit": 0
+      },
+      "sets": 34,
+      "maxSets": 4,
+      "latencyUs": {
+        "samples": 20,
+        "median": 10.204000000157976,
+        "p95": 29.316999999991822,
+        "max": 62.06100000008519
+      }
+    },
+    {
+      "dataset": "HACS",
+      "mode": "strict",
+      "requests": 20,
+      "statuses": {
+        "complete": 20,
+        "why-not": 0,
+        "work-limit": 0
+      },
+      "sets": 28,
+      "maxSets": 2,
+      "latencyUs": {
+        "samples": 20,
+        "median": 16.58199999997123,
+        "p95": 22.5799999998344,
+        "max": 46.57900000006521
+      }
+    },
+    {
+      "dataset": "SIS",
+      "mode": "lenient",
+      "requests": 20,
+      "statuses": {
+        "complete": 16,
+        "why-not": 4,
+        "work-limit": 0
+      },
+      "sets": 68,
+      "maxSets": 7,
+      "latencyUs": {
+        "samples": 16,
+        "median": 22.765000000163127,
+        "p95": 125.27099999988422,
+        "max": 125.27099999988422
+      }
+    },
+    {
+      "dataset": "SIS",
+      "mode": "strict",
+      "requests": 20,
+      "statuses": {
+        "complete": 20,
+        "why-not": 0,
+        "work-limit": 0
+      },
+      "sets": 44,
+      "maxSets": 3,
+      "latencyUs": {
+        "samples": 20,
+        "median": 8.70600000007471,
+        "p95": 12.94499999994514,
+        "max": 16.313999999965745
+      }
+    }
+  ],
+  "synthetic": [
+    {
+      "rules": 16,
+      "repetitions": 15,
+      "statuses": {
+        "complete": 15,
+        "why-not": 0,
+        "work-limit": 0
+      },
+      "sets": 240,
+      "maxSets": 16,
+      "latencyUs": {
+        "samples": 15,
+        "median": 50.88599999999133,
+        "p95": 88.17099999987477,
+        "max": 88.17099999987477
+      }
+    },
+    {
+      "rules": 32,
+      "repetitions": 15,
+      "statuses": {
+        "complete": 15,
+        "why-not": 0,
+        "work-limit": 0
+      },
+      "sets": 480,
+      "maxSets": 32,
+      "latencyUs": {
+        "samples": 15,
+        "median": 242.15800000001764,
+        "p95": 857.3830000000271,
+        "max": 857.3830000000271
+      }
+    },
+    {
+      "rules": 64,
+      "repetitions": 15,
+      "statuses": {
+        "complete": 15,
+        "why-not": 0,
+        "work-limit": 0
+      },
+      "sets": 960,
+      "maxSets": 64,
+      "latencyUs": {
+        "samples": 15,
+        "median": 2746.7739999999594,
+        "p95": 3310.654999999997,
+        "max": 3310.654999999997
+      }
+    },
+    {
+      "rules": 128,
+      "repetitions": 15,
+      "statuses": {
+        "complete": 0,
+        "why-not": 0,
+        "work-limit": 15
+      },
+      "sets": 0,
+      "maxSets": 0,
+      "latencyUs": {
+        "samples": 15,
+        "median": 2487.490000000207,
+        "p95": 3349.47800000009,
+        "max": 3349.47800000009
+      }
+    },
+    {
+      "rules": 256,
+      "repetitions": 15,
+      "statuses": {
+        "complete": 0,
+        "why-not": 0,
+        "work-limit": 15
+      },
+      "sets": 0,
+      "maxSets": 0,
+      "latencyUs": {
+        "samples": 15,
+        "median": 2425.6169999998747,
+        "p95": 3016.002999999955,
+        "max": 3016.002999999955
+      }
+    },
+    {
+      "rules": 512,
+      "repetitions": 15,
+      "statuses": {
+        "complete": 0,
+        "why-not": 0,
+        "work-limit": 15
+      },
+      "sets": 0,
+      "maxSets": 0,
+      "latencyUs": {
+        "samples": 15,
+        "median": 2248.796000000084,
+        "p95": 2898.4720000000834,
+        "max": 2898.4720000000834
+      }
+    },
+    {
+      "rules": 1024,
+      "repetitions": 15,
+      "statuses": {
+        "complete": 0,
+        "why-not": 0,
+        "work-limit": 15
+      },
+      "sets": 0,
+      "maxSets": 0,
+      "latencyUs": {
+        "samples": 15,
+        "median": 2228.5499999998137,
+        "p95": 2710.181000000148,
+        "max": 2710.181000000148
+      }
+    }
+  ]
+}

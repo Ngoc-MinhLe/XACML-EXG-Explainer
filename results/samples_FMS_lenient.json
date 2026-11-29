@@ -1,0 +1,659 @@
+[
+ {
+  "request": {
+   "action": "archive",
+   "context": [],
+   "mode": "emergency",
+   "origin": "external",
+   "role": "accountant",
+   "zone": "engineering"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Engineering-Repo-Policy/R20"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R25"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R20) -> R20 -> permit-overrides(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R25) -> R25 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Engineering-Repo-Policy} or {Public-Shared-Policy}\n  Policy Engineering-Repo-Policy [permit-overrides] -> Permit  (Target=Match: zone=\"engineering\" matches \"engineering\")\n    Rule R20 (Effect=Permit) -> Permit  [Target=Match: mode=\"emergency\" matches \"emergency\"]\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R25} or {R30}\n    Rule R25 (Effect=Permit) -> Permit  [Target=Match: action=\"archive\" matches \"archive\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "archive",
+   "context": [
+    "locked-period",
+    "maintenance",
+    "own-payroll",
+    "peak-hours"
+   ],
+   "mode": "emergency",
+   "origin": "__other__",
+   "role": "hr-manager",
+   "zone": "finance"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Finance-Management-Policy/R6"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Finance-Management-Policy/R7"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R25"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 4,
+  "paths": [
+   "Target(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R6) -> R6 -> permit-overrides(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Condition(R7) -> R7 -> permit-overrides(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R25) -> R25 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Finance-Management-Policy} or {Public-Shared-Policy}\n  Policy Finance-Management-Policy [permit-overrides] -> Permit  (Target=Match: zone=\"finance\" matches \"finance\")\n    2 alternative causes (each is sufficient on its own): {R6} or {R7}\n    Rule R6 (Effect=Permit) -> Permit  [Target=Match: role=\"hr-manager\" matches \"hr-manager\"]\n    Rule R7 (Effect=Permit) -> Permit  [Condition=True: context=[\"locked-period\",\"maintenance\",\"own-payroll\",\"peak-hours\"]]\n    also applicable but not decisive under permit-overrides: Rule R10 (Deny)\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R25} or {R30}\n    Rule R25 (Effect=Permit) -> Permit  [Target=Match: action=\"archive\" matches \"archive\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "archive",
+   "context": [
+    "maintenance",
+    "master-branch",
+    "peak-hours",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "__other__",
+   "role": "agency",
+   "zone": "shared"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R22"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R25"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R26"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 4,
+  "paths": [
+   "Target(R22) -> R22 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R25) -> R25 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R26) -> R26 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    4 alternative causes (each is sufficient on its own): {R22} or {R25} or {R26} or {R30}\n    Rule R22 (Effect=Permit) -> Permit  [Target=Match: role=\"agency\" matches \"agency\"]\n    Rule R25 (Effect=Permit) -> Permit  [Target=Match: action=\"archive\" matches \"archive\"]\n    Rule R26 (Effect=Permit) -> Permit  [Target=Match: zone=\"shared\" matches \"shared\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R27 (Deny), Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "edit-salary",
+   "context": [
+    "copyrighted",
+    "locked-period",
+    "over-quota",
+    "own-payroll"
+   ],
+   "mode": "emergency",
+   "origin": "external",
+   "role": "marketer",
+   "zone": "__other__"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R21"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(R21) -> R21 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R21} or {R30}\n    Rule R21 (Effect=Permit) -> Permit  [Target=Match: role=\"marketer\" matches \"marketer\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R28 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "edit-salary",
+   "context": [
+    "copyrighted",
+    "master-branch",
+    "over-quota",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "external",
+   "role": "cfo",
+   "zone": "engineering"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Engineering-Repo-Policy/R15"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Condition(R15) -> R15 -> permit-overrides(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Deny\n  Policy Engineering-Repo-Policy [permit-overrides] -> Deny  (Target=Match: zone=\"engineering\" matches \"engineering\")\n    Rule R15 (Effect=Deny) -> Deny  [Condition=True: context=[\"copyrighted\",\"master-branch\",\"over-quota\",\"unscanned\"]]\n  also applicable but not decisive under deny-overrides: Policy Public-Shared-Policy (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "edit-salary",
+   "context": [
+    "copyrighted",
+    "locked-period",
+    "maintenance",
+    "master-branch",
+    "over-quota",
+    "own-payroll",
+    "peak-hours",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "__other__",
+   "role": "__other__",
+   "zone": "finance"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Finance-Management-Policy/R7"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Condition(R7) -> R7 -> permit-overrides(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Finance-Management-Policy} or {Public-Shared-Policy}\n  Policy Finance-Management-Policy [permit-overrides] -> Permit  (Target=Match: zone=\"finance\" matches \"finance\")\n    Rule R7 (Effect=Permit) -> Permit  [Condition=True: context=[\"copyrighted\",\"locked-period\",\"maintenance\",\"master-branch\",\"over-quota\",\"own-payroll\",\"peak-hours\",\"unscanned\"]]\n    also applicable but not decisive under permit-overrides: Rule R9 (Deny), Rule R10 (Deny)\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R27 (Deny), Rule R28 (Deny), Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "pull",
+   "context": [
+    "locked-period",
+    "maintenance",
+    "own-payroll",
+    "peak-hours"
+   ],
+   "mode": "emergency",
+   "origin": "__other__",
+   "role": "guest",
+   "zone": "shared"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R26"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(R26) -> R26 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R26} or {R30}\n    Rule R26 (Effect=Permit) -> Permit  [Target=Match: zone=\"shared\" matches \"shared\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "pull",
+   "context": [
+    "maintenance",
+    "master-branch",
+    "peak-hours",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "__other__",
+   "role": "admin",
+   "zone": "__other__"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R27 (Deny), Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "push",
+   "context": [
+    "copyrighted",
+    "locked-period",
+    "over-quota",
+    "own-payroll"
+   ],
+   "mode": "emergency",
+   "origin": "external",
+   "role": "marketer",
+   "zone": "engineering"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Engineering-Repo-Policy/R20"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R21"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R20) -> R20 -> permit-overrides(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R21) -> R21 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Engineering-Repo-Policy} or {Public-Shared-Policy}\n  Policy Engineering-Repo-Policy [permit-overrides] -> Permit  (Target=Match: zone=\"engineering\" matches \"engineering\")\n    Rule R20 (Effect=Permit) -> Permit  [Target=Match: mode=\"emergency\" matches \"emergency\"]\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R21} or {R30}\n    Rule R21 (Effect=Permit) -> Permit  [Target=Match: role=\"marketer\" matches \"marketer\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R28 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "push",
+   "context": [
+    "copyrighted",
+    "master-branch",
+    "over-quota",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "external",
+   "role": "bank-api",
+   "zone": "finance"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Finance-Management-Policy/R8"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R8) -> R8 -> permit-overrides(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Finance-Management-Policy} or {Public-Shared-Policy}\n  Policy Finance-Management-Policy [permit-overrides] -> Permit  (Target=Match: zone=\"finance\" matches \"finance\")\n    Rule R8 (Effect=Permit) -> Permit  [Target=Match: role=\"bank-api\" matches \"bank-api\"]\n    also applicable but not decisive under permit-overrides: Rule R5 (Deny)\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R27 (Deny), Rule R28 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "push",
+   "context": [
+    "copyrighted",
+    "locked-period",
+    "maintenance",
+    "master-branch",
+    "over-quota",
+    "own-payroll",
+    "peak-hours",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "__other__",
+   "role": "tech-lead",
+   "zone": "shared"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R26"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(R26) -> R26 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R26} or {R30}\n    Rule R26 (Effect=Permit) -> Permit  [Target=Match: zone=\"shared\" matches \"shared\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R27 (Deny), Rule R28 (Deny), Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "read",
+   "context": [
+    "locked-period",
+    "maintenance",
+    "own-payroll",
+    "peak-hours"
+   ],
+   "mode": "emergency",
+   "origin": "__other__",
+   "role": "developer",
+   "zone": "__other__"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "read",
+   "context": [
+    "maintenance",
+    "master-branch",
+    "peak-hours",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "__other__",
+   "role": "admin",
+   "zone": "engineering"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Engineering-Repo-Policy/R16"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R16) -> R16 -> permit-overrides(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Engineering-Repo-Policy} or {Public-Shared-Policy}\n  Policy Engineering-Repo-Policy [permit-overrides] -> Permit  (Target=Match: zone=\"engineering\" matches \"engineering\")\n    Rule R16 (Effect=Permit) -> Permit  [Target=Match: role=\"admin\" matches \"admin\"]\n    also applicable but not decisive under permit-overrides: Rule R15 (Deny), Rule R19 (Deny)\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R27 (Deny), Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "view",
+   "context": [
+    "copyrighted",
+    "locked-period",
+    "over-quota",
+    "own-payroll"
+   ],
+   "mode": "emergency",
+   "origin": "external",
+   "role": "logging-bot",
+   "zone": "finance"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Finance-Management-Policy/R7"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R23"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Condition(R7) -> R7 -> permit-overrides(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R23) -> R23 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Finance-Management-Policy} or {Public-Shared-Policy}\n  Policy Finance-Management-Policy [permit-overrides] -> Permit  (Target=Match: zone=\"finance\" matches \"finance\")\n    Rule R7 (Effect=Permit) -> Permit  [Condition=True: context=[\"copyrighted\",\"locked-period\",\"over-quota\",\"own-payroll\"]]\n    also applicable but not decisive under permit-overrides: Rule R5 (Deny), Rule R10 (Deny)\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R23} or {R30}\n    Rule R23 (Effect=Permit) -> Permit  [Target=Match: action=\"view\" matches \"view\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R28 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "view",
+   "context": [
+    "copyrighted",
+    "master-branch",
+    "over-quota",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "external",
+   "role": "auditor",
+   "zone": "shared"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R23"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R26"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(R23) -> R23 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R26) -> R26 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    3 alternative causes (each is sufficient on its own): {R23} or {R26} or {R30}\n    Rule R23 (Effect=Permit) -> Permit  [Target=Match: action=\"view\" matches \"view\"]\n    Rule R26 (Effect=Permit) -> Permit  [Target=Match: zone=\"shared\" matches \"shared\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R27 (Deny), Rule R28 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "view",
+   "context": [
+    "copyrighted",
+    "locked-period",
+    "maintenance",
+    "master-branch",
+    "over-quota",
+    "own-payroll",
+    "peak-hours",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "__other__",
+   "role": "operator",
+   "zone": "__other__"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R23"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(R23) -> R23 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R23} or {R30}\n    Rule R23 (Effect=Permit) -> Permit  [Target=Match: action=\"view\" matches \"view\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R27 (Deny), Rule R28 (Deny), Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "write",
+   "context": [
+    "locked-period",
+    "maintenance",
+    "own-payroll",
+    "peak-hours"
+   ],
+   "mode": "emergency",
+   "origin": "__other__",
+   "role": "developer",
+   "zone": "engineering"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Engineering-Repo-Policy/R20"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R20) -> R20 -> permit-overrides(Engineering-Repo-Policy) -> Engineering-Repo-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Engineering-Repo-Policy} or {Public-Shared-Policy}\n  Policy Engineering-Repo-Policy [permit-overrides] -> Permit  (Target=Match: zone=\"engineering\" matches \"engineering\")\n    Rule R20 (Effect=Permit) -> Permit  [Target=Match: mode=\"emergency\" matches \"emergency\"]\n    also applicable but not decisive under permit-overrides: Rule R19 (Deny)\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "write",
+   "context": [
+    "maintenance",
+    "master-branch",
+    "peak-hours",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "__other__",
+   "role": "accountant",
+   "zone": "finance"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Finance-Management-Policy/R3"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "Target(R3) -> R3 -> permit-overrides(Finance-Management-Policy) -> Finance-Management-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Finance-Management-Policy} or {Public-Shared-Policy}\n  Policy Finance-Management-Policy [permit-overrides] -> Permit  (Target=Match: zone=\"finance\" matches \"finance\")\n    Rule R3 (Effect=Permit) -> Permit  [Target=Match: role=\"accountant\" matches \"accountant\"; action=\"write\" matches \"write\"]\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R27 (Deny), Rule R29 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [
+    "copyrighted",
+    "locked-period",
+    "over-quota",
+    "own-payroll"
+   ],
+   "mode": "emergency",
+   "origin": "external",
+   "role": "hr-manager",
+   "zone": "shared"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R26"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(R26) -> R26 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R26} or {R30}\n    Rule R26 (Effect=Permit) -> Permit  [Target=Match: zone=\"shared\" matches \"shared\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R28 (Deny)",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [
+    "copyrighted",
+    "master-branch",
+    "over-quota",
+    "unscanned"
+   ],
+   "mode": "__other__",
+   "origin": "external",
+   "role": "agency",
+   "zone": "__other__"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R22"
+   ],
+   [
+    "FMS-Global-Corporate-Security/Public-Shared-Policy/R30"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(R22) -> R22 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision",
+   "R30 -> permit-overrides(Public-Shared-Policy) -> Public-Shared-Policy -> deny-overrides(FMS-Global-Corporate-Security) -> FMS-Global-Corporate-Security -> Decision"
+  ],
+  "admin": "PolicySet FMS-Global-Corporate-Security [deny-overrides] -> Permit\n  Policy Public-Shared-Policy [permit-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R22} or {R30}\n    Rule R22 (Effect=Permit) -> Permit  [Target=Match: role=\"agency\" matches \"agency\"]\n    Rule R30 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    also applicable but not decisive under permit-overrides: Rule R24 (Deny), Rule R27 (Deny), Rule R28 (Deny)",
+  "requester": "Access permitted."
+ }
+]

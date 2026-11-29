@@ -1,0 +1,298 @@
+{
+  "pdp": "AuthzForce Core PDP CLI 21.0.1",
+  "jarSha256": "44b3212f15e0bae5e3410bfe5b6fd4b9a613ce7a687413c185d98cf866691107",
+  "observedAtUtc": "2026-11-29T02:55:25.986000+00:00",
+  "requests": 23,
+  "matches": 23,
+  "corpusMatches": 22,
+  "cases": [
+    {
+      "id": "deny-R17",
+      "policy": "experiments/reference/dual.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"classification\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">restricted</AttributeValue></Attribute><Attribute AttributeId=\"schedule\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">open</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Deny",
+      "wireDecision": "Deny",
+      "omittedEmptyBags": [],
+      "decision": "Deny",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Deny</Decision></Result></Response>"
+    },
+    {
+      "id": "deny-R18",
+      "policy": "experiments/reference/dual.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"classification\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">public</AttributeValue></Attribute><Attribute AttributeId=\"schedule\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">closed</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Deny",
+      "wireDecision": "Deny",
+      "omittedEmptyBags": [],
+      "decision": "Deny",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Deny</Decision></Result></Response>"
+    },
+    {
+      "id": "alternative-denials",
+      "policy": "experiments/reference/dual.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"classification\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">restricted</AttributeValue></Attribute><Attribute AttributeId=\"schedule\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">closed</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Deny",
+      "wireDecision": "Deny",
+      "omittedEmptyBags": [],
+      "decision": "Deny",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Deny</Decision></Result></Response>"
+    },
+    {
+      "id": "not-applicable",
+      "policy": "experiments/reference/dual.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"classification\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">public</AttributeValue></Attribute><Attribute AttributeId=\"schedule\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">open</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "NotApplicable",
+      "wireDecision": "NotApplicable",
+      "omittedEmptyBags": [],
+      "decision": "NotApplicable",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>NotApplicable</Decision></Result></Response>"
+    },
+    {
+      "id": "first-indeterminate",
+      "policy": "experiments/reference/first.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\" /></Request>",
+      "corpusDecision": "Indeterminate",
+      "wireDecision": "Indeterminate",
+      "omittedEmptyBags": [],
+      "decision": "Indeterminate",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Indeterminate</Decision><Status><StatusCode Value=\"urn:oasis:names:tc:xacml:1.0:status:missing-attribute\"/><StatusMessage>Missing named Attribute</StatusMessage><StatusDetail><MissingAttributeDetail AttributeId=\"location\" Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\" DataType=\"http://www.w3.org/2001/XMLSchema#string\"/></StatusDetail></Status></Result></Response>"
+    },
+    {
+      "id": "first-permit",
+      "policy": "experiments/reference/first.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"location\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">off-site</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Permit",
+      "wireDecision": "Permit",
+      "omittedEmptyBags": [],
+      "decision": "Permit",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Permit</Decision></Result></Response>"
+    },
+    {
+      "id": "nested-override",
+      "policy": "policies/examples/cross_branch_certificate.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"location\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">on-site</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Deny",
+      "wireDecision": "Deny",
+      "omittedEmptyBags": [],
+      "decision": "Deny",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Deny</Decision></Result></Response>"
+    },
+    {
+      "id": "cross-branch-certificate",
+      "policy": "policies/examples/cross_branch_certificate.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\" /></Request>",
+      "corpusDecision": "Indeterminate",
+      "wireDecision": "Indeterminate",
+      "omittedEmptyBags": [],
+      "decision": "Indeterminate",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Indeterminate</Decision><Status><StatusCode Value=\"urn:oasis:names:tc:xacml:1.0:status:missing-attribute\"/><StatusMessage>Missing named Attribute</StatusMessage><StatusDetail><MissingAttributeDetail AttributeId=\"location\" Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\" DataType=\"http://www.w3.org/2001/XMLSchema#string\"/></StatusDetail></Status></Result></Response>"
+    },
+    {
+      "id": "administrator-diagnosis",
+      "policy": "policies/examples/nested_example_xacml3.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource-type\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">record</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">physician</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Indeterminate",
+      "wireDecision": "Indeterminate",
+      "omittedEmptyBags": [],
+      "decision": "Indeterminate",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Indeterminate</Decision><Status><StatusCode Value=\"urn:oasis:names:tc:xacml:1.0:status:missing-attribute\"/><StatusMessage>Missing named Attribute</StatusMessage><StatusDetail><MissingAttributeDetail AttributeId=\"location\" Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\" DataType=\"http://www.w3.org/2001/XMLSchema#string\"/></StatusDetail></Status></Result></Response>"
+    },
+    {
+      "id": "administrator-remediation",
+      "policy": "policies/examples/nested_example_xacml3.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"clearance\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#integer\">4</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">physician</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"location\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">on-site</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource-type\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">record</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Permit",
+      "wireDecision": "Permit",
+      "omittedEmptyBags": [],
+      "decision": "Permit",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Permit</Decision></Result></Response>"
+    },
+    {
+      "id": "FMS-lenient-1",
+      "policy": "policies/xacml3/fms_policy_lenient.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">archive</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"mode\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">emergency</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"origin\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">external</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">accountant</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"zone\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">engineering</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Permit",
+      "wireDecision": "Permit",
+      "omittedEmptyBags": [
+        "context"
+      ],
+      "decision": "Permit",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Permit</Decision></Result></Response>"
+    },
+    {
+      "id": "FMS-lenient-5",
+      "policy": "policies/xacml3/fms_policy_lenient.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">edit-salary</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"context\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">copyrighted</AttributeValue><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">master-branch</AttributeValue><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">over-quota</AttributeValue><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">unscanned</AttributeValue></Attribute><Attribute AttributeId=\"mode\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">__other__</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"origin\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">external</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">cfo</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"zone\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">engineering</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Deny",
+      "wireDecision": "Deny",
+      "omittedEmptyBags": [],
+      "decision": "Deny",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Deny</Decision></Result></Response>"
+    },
+    {
+      "id": "FMS-strict-1",
+      "policy": "policies/xacml3/fms_policy_strict.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">archive</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"mode\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">emergency</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"origin\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">external</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">accountant</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"zone\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">engineering</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Permit",
+      "wireDecision": "Permit",
+      "omittedEmptyBags": [
+        "context"
+      ],
+      "decision": "Permit",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Permit</Decision></Result></Response>"
+    },
+    {
+      "id": "FMS-strict-4",
+      "policy": "policies/xacml3/fms_policy_strict.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">edit-salary</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"context\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">copyrighted</AttributeValue><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">master-branch</AttributeValue><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">over-quota</AttributeValue><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">peak-hours</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">guest</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Indeterminate",
+      "wireDecision": "Indeterminate",
+      "omittedEmptyBags": [],
+      "decision": "Indeterminate",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Indeterminate</Decision><Status><StatusCode Value=\"urn:oasis:names:tc:xacml:1.0:status:missing-attribute\"/><StatusMessage>Missing named Attribute</StatusMessage><StatusDetail><MissingAttributeDetail AttributeId=\"zone\" Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\" DataType=\"http://www.w3.org/2001/XMLSchema#string\"/></StatusDetail></Status></Result></Response>"
+    },
+    {
+      "id": "HACS-lenient-1",
+      "policy": "policies/xacml3/hacs_policy_lenient.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">inject</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"dept\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">admin</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">clerk</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"mode\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">emergency</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">billing</AttributeValue></Attribute><Attribute AttributeId=\"zone\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">biohazard</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Deny",
+      "wireDecision": "Deny",
+      "omittedEmptyBags": [
+        "context"
+      ],
+      "decision": "Deny",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Deny</Decision></Result></Response>"
+    },
+    {
+      "id": "HACS-lenient-4",
+      "policy": "policies/xacml3/hacs_policy_lenient.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">inject</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"context\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">assigned-patient</AttributeValue></Attribute><Attribute AttributeId=\"mode\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">emergency</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"dept\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">__other__</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">doctor</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">__other__</AttributeValue></Attribute><Attribute AttributeId=\"zone\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">__other__</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Permit",
+      "wireDecision": "Permit",
+      "omittedEmptyBags": [],
+      "decision": "Permit",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Permit</Decision></Result></Response>"
+    },
+    {
+      "id": "HACS-strict-1",
+      "policy": "policies/xacml3/hacs_policy_strict.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">inject</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"dept\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">admin</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">clerk</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"mode\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">emergency</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">billing</AttributeValue></Attribute><Attribute AttributeId=\"zone\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">biohazard</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Deny",
+      "wireDecision": "Deny",
+      "omittedEmptyBags": [
+        "context"
+      ],
+      "decision": "Deny",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Deny</Decision></Result></Response>"
+    },
+    {
+      "id": "SIS-lenient-1",
+      "policy": "policies/xacml3/sis_policy_lenient.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">delete-user</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"dept\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">library</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">alumni</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">finance</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Permit",
+      "wireDecision": "Permit",
+      "omittedEmptyBags": [
+        "context"
+      ],
+      "decision": "Permit",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Permit</Decision></Result></Response>"
+    },
+    {
+      "id": "SIS-lenient-4",
+      "policy": "policies/xacml3/sis_policy_lenient.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">delete-user</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"context\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">overdue</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"dept\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">__other__</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">alumni</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">__other__</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "NotApplicable",
+      "wireDecision": "NotApplicable",
+      "omittedEmptyBags": [],
+      "decision": "NotApplicable",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>NotApplicable</Decision></Result></Response>"
+    },
+    {
+      "id": "SIS-lenient-10",
+      "policy": "policies/xacml3/sis_policy_lenient.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">edit-grade</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"context\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">overdue</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"dept\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">library</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">alumni</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">__other__</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Deny",
+      "wireDecision": "Deny",
+      "omittedEmptyBags": [],
+      "decision": "Deny",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Deny</Decision></Result></Response>"
+    },
+    {
+      "id": "SIS-strict-1",
+      "policy": "policies/xacml3/sis_policy_strict.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">delete-user</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"dept\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">library</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">alumni</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">finance</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Permit",
+      "wireDecision": "Indeterminate",
+      "omittedEmptyBags": [
+        "context"
+      ],
+      "decision": "Indeterminate",
+      "corpusMatch": false,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Indeterminate</Decision><Status><StatusCode Value=\"urn:oasis:names:tc:xacml:1.0:status:missing-attribute\"/><StatusMessage>Missing named Attribute</StatusMessage><StatusDetail><MissingAttributeDetail AttributeId=\"context\" Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\" DataType=\"http://www.w3.org/2001/XMLSchema#string\"/></StatusDetail></Status></Result></Response>"
+    },
+    {
+      "id": "SIS-strict-2",
+      "policy": "policies/xacml3/sis_policy_strict.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">delete-user</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\"><Attribute AttributeId=\"context\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">overdue</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"dept\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">library</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">alumni</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">finance</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Deny",
+      "wireDecision": "Deny",
+      "omittedEmptyBags": [],
+      "decision": "Deny",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Deny</Decision></Result></Response>"
+    },
+    {
+      "id": "SIS-strict-5",
+      "policy": "policies/xacml3/sis_policy_strict.xml",
+      "requestXml": "<Request xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\" ReturnPolicyIdList=\"false\" CombinedDecision=\"false\"><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:action\"><Attribute AttributeId=\"action\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">delete-user</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:1.0:subject-category:access-subject\"><Attribute AttributeId=\"dept\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">library</AttributeValue></Attribute><Attribute AttributeId=\"role\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">alumni</AttributeValue></Attribute></Attributes><Attributes Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:resource\"><Attribute AttributeId=\"resource\" IncludeInResult=\"false\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">finance</AttributeValue></Attribute></Attributes></Request>",
+      "corpusDecision": "Indeterminate",
+      "wireDecision": "Indeterminate",
+      "omittedEmptyBags": [],
+      "decision": "Indeterminate",
+      "corpusMatch": true,
+      "match": true,
+      "responseXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Response xmlns=\"urn:oasis:names:tc:xacml:3.0:core:schema:wd-17\"><Result><Decision>Indeterminate</Decision><Status><StatusCode Value=\"urn:oasis:names:tc:xacml:1.0:status:missing-attribute\"/><StatusMessage>Missing named Attribute</StatusMessage><StatusDetail><MissingAttributeDetail AttributeId=\"context\" Category=\"urn:oasis:names:tc:xacml:3.0:attribute-category:environment\" DataType=\"http://www.w3.org/2001/XMLSchema#string\"/></StatusDetail></Status></Result></Response>"
+    }
+  ]
+}

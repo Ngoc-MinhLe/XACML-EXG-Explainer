@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XACML-EXG Reasoner</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="engine/exg-engine.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #1e293b; }
+        #graphOutput, #modalGraph { transform-origin: 0 0; transition: transform 0.15s ease-out; cursor: grab; }
+        foreignObject { overflow: visible !important; }
+        .nodeLabel { font-size: 13px !important; line-height: 1.35 !important; min-width: 130px; max-width: 300px; text-align: center; display: flex; flex-direction: column; background: white; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); }
+        .node-main { padding: 9px 12px; }
+        .nodeLabel b { font-size: 14px !important; color: #0f172a; display: block; margin: 2px 0; font-weight: 800; }
+        .nodeLabel small { font-size: 9px !important; opacity: 0.55; font-weight: 700; text-transform: uppercase; display: block; }
+        .nodeLabel i { font-size: 10px; color: #475569; font-style: normal; display: block; }
+        .status-bar { padding: 4px 0; font-weight: 800; font-size: 10px; text-transform: uppercase; }
+        .bar-P { background: #10b981; color: white; } .bar-D { background: #ef4444; color: white; }
+        .bar-NA { background: #e2e8f0; color: #475569; } .bar-IND { background: #f59e0b; color: white; }
+        .bar-T { background: #6366f1; color: white; } .bar-F { background: #e2e8f0; color: #475569; }
+        .attr-input { width: 100%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-family: ui-monospace, monospace; font-weight: 600; outline: none; }
+        .attr-label { font-size: 9px; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin: 0 0 3px 3px; display: block; }
+        .panel { background: white; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+        pre.expl { white-space: pre-wrap; font-size: 11px; line-height: 1.5; text-align: left; }
+        svg { max-width: none !important; height: auto !important; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-slate-700">
+<header id="adminToolbar" class="bg-slate-900 text-white px-8 py-4 flex justify-between items-center shadow-xl shrink-0 z-50">
+    <div class="flex items-center gap-4">
+        <div class="p-2.5 bg-gradient-to-br from-indigo-500 to-cyan-500 rounded-xl shadow-lg"><i class="fa-solid fa-square-root-variable text-2xl"></i></div>
+        <div>
+            <h1 class="font-extrabold text-lg tracking-tight leading-none mb-1">XACML-EXG Reasoner <span id="ver" class="text-[9px] bg-indigo-600 px-2 py-0.5 rounded ml-2 uppercase font-black tracking-widest">v7</span></h1>
+            <p class="text-[9px] text-slate-400 uppercase tracking-widest font-bold italic">Request-specific explanations under XACML 3.0 combining semantics</p>
+        </div>
+    </div>
+    <div class="flex gap-3 items-center">
+        <label class="text-[10px] font-bold flex items-center gap-2 mr-2" title="Default MustBePresent for designators that do not declare it">
+            <input type="checkbox" id="strictMode" onchange="reparse()"> Strict attributes (MustBePresent)
+        </label>
+        <label class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer border border-slate-700 flex items-center gap-2">
+            <i class="fa-solid fa-file-import text-indigo-400"></i> 1. Import Policy
+            <input type="file" id="fileInput" accept=".xml" class="hidden" onchange="handleFile(this)">
+        </label>
+        <button onclick="runAnalysis()" class="bg-indigo-600 hover:bg-indigo-500 px-5 py-2 rounded-xl text-xs font-bold shadow-xl flex items-center gap-2"><i class="fa-solid fa-play"></i> 2. Explain Request</button>
+        <button id="exportBtn" disabled onclick="exportResults()" class="bg-slate-800 opacity-50 cursor-not-allowed px-5 py-2 rounded-xl text-xs font-bold border border-slate-700 flex items-center gap-2"><i class="fa-solid fa-floppy-disk text-emerald-400"></i> 3. Export Explanation</button>
+    </div>
+</header>
+
+<main class="flex-1 overflow-hidden p-4 gap-4 grid grid-cols-12">
+    <div id="adminInputs" class="col-span-3 flex flex-col gap-4 overflow-hidden">
+        <div class="panel p-4 shrink-0 max-h-[50%] overflow-y-auto">
+            <h3 class="font-bold text-slate-800 text-[10px] mb-3 uppercase tracking-widest flex justify-between items-center border-b border-slate-100 pb-2">
+                <span><i class="fa-solid fa-sliders mr-2 text-indigo-500"></i> Request attributes</span>
+                <button onclick="resetAttrs()" class="text-[9px] text-slate-400 hover:text-indigo-600 font-bold uppercase">Clear</button>
+            </h3>
+            <p class="text-[9px] text-slate-400 mb-3">Fields are generated from the attributes used by the policy. An empty field means the attribute is absent. Several values: separate with commas.</p>
+            <div id="attrForm" class="grid grid-cols-2 gap-3"><p class="col-span-2 text-xs italic text-slate-400">Import a policy first.</p></div>
+            <div class="mt-3"><label class="attr-label">Decision returned by the PDP (optional, for cross-check)</label>
+                <select id="pdpDecision" class="attr-input"><option value="">(not provided)</option><option>Permit</option><option>Deny</option><option>NotApplicable</option><option>Indeterminate</option></select></div>
+        </div>
+        <div class="panel flex-1 flex flex-col overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-100 font-bold text-slate-700 flex items-center justify-between">
+                <span class="text-[10px] uppercase tracking-wider"><i class="fa-solid fa-sitemap mr-2 text-indigo-400"></i> Policy hierarchy</span>
+                <span id="nodeCount" class="text-[9px] bg-white border border-slate-200 px-2 py-0.5 rounded-md text-indigo-600 font-mono font-bold">0</span>
+            </div>
+            <div id="policyTree" class="p-4 overflow-y-auto flex-1 text-[11px] text-slate-500 font-mono leading-relaxed"><p class="italic text-center mt-10 opacity-60">Waiting for a policy...</p></div>
+        </div>
+    </div>
+
+    <div id="adminGraph" class="col-span-6 flex flex-col gap-4 overflow-hidden">
+        <div class="panel flex-1 flex flex-col overflow-hidden relative">
+            <div class="px-6 py-3 border-b border-slate-100 font-bold text-slate-700 flex justify-between items-center shrink-0 z-10">
+                <span class="text-[10px] uppercase flex items-center gap-2"><i class="fa-solid fa-project-diagram text-indigo-500"></i> Evaluation Explanation Graph (explanation subgraph in bold)</span>
+                <div class="flex items-center gap-3">
+                    <label class="text-[10px]"><input type="checkbox" id="onlyExpl" checked onchange="redraw()"> explanation only</label>
+                    <button onclick="zoom(1.2)" class="w-8 h-8 bg-slate-50 border border-slate-200 rounded-lg"><i class="fa-solid fa-plus text-xs"></i></button>
+                    <button onclick="zoom(0.8)" class="w-8 h-8 bg-slate-50 border border-slate-200 rounded-lg"><i class="fa-solid fa-minus text-xs"></i></button>
+                    <button onclick="toggleModal(true)" class="text-indigo-600 text-[10px] font-black hover:underline uppercase"><i class="fa-solid fa-expand mr-2"></i> Fullscreen</button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-hidden relative bg-white" id="viewport" onmousedown="startDrag(event)" onwheel="handleWheel(event)">
+                <div id="graphOutput" class="w-full h-full flex items-center justify-center text-slate-300"><i class="fa-solid fa-microscope text-6xl opacity-20"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="explanationPanel" class="col-span-3 flex flex-col gap-4 overflow-hidden">
+        <div class="panel flex-1 flex flex-col overflow-hidden">
+            <div class="px-5 py-3 border-b border-slate-100 font-bold text-slate-800 text-[10px] uppercase tracking-widest flex items-center justify-between">
+                <span><i class="fa-solid fa-comment-dots mr-2 text-indigo-500"></i> Explanation</span>
+                <select id="audience" onchange="setAudience()" class="text-[10px] border rounded px-1"><option value="admin">Administrator view</option><option value="requester">Requester preview</option></select>
+            </div>
+            <button id="requesterExport" type="button" hidden onclick="exportResults()" class="text-xs p-2">Download requester message</button>
+            <div id="metricsArea" class="p-5 overflow-y-auto flex-1 flex flex-col gap-4"><div class="opacity-20 py-20 text-center"><i class="fa-solid fa-dna text-6xl"></i></div></div>
+        </div>
+    </div>
+</main>
+
+<div id="graphModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-slate-900/80 p-4">
+    <div class="bg-white w-full h-full rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+        <div class="px-6 py-3 border-b flex justify-between"><b class="text-xs uppercase">EXG (fullscreen)</b><div class="flex gap-4"><button onclick="fitGraph()" class="text-xs font-bold text-indigo-600">Auto-fit</button><button onclick="toggleModal(false)" class="text-xs font-bold">Close</button></div></div>
+        <div id="modalViewport" class="flex-1 overflow-hidden relative" onmousedown="startModalDrag(event)" onwheel="handleModalWheel(event)"><div id="modalGraph"></div></div>
+    </div>
+</div>
+
+<script>
+'use strict';
+/* XACML-EXG Reasoner v7 -- user interface. All computation is done by engine/exg-engine.js,
+   the same code that is used by the experiment harness (experiments/run_experiments.js). */
+let policyText = null, policyName = null, model = null, exg = null, last = null, lastMermaid = '';
+let scale = 0.8, posX = 40, posY = 40, mScale = 0.6, mPosX = 50, mPosY = 50;
+document.getElementById('ver').innerText = 'v' + EXG.VERSION;
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function updateTransform() { document.getElementById('graphOutput').style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`; }
+function zoom(d) { scale *= d; updateTransform(); }
+function handleWheel(e) { if (!lastMermaid) return; e.preventDefault(); zoom(e.deltaY > 0 ? 0.9 : 1.1); }
+function updateModalTransform() { document.getElementById('modalGraph').style.transform = `translate(${mPosX}px, ${mPosY}px) scale(${mScale})`; }
+function handleModalWheel(e) { e.preventDefault(); mScale *= e.deltaY > 0 ? 0.9 : 1.1; updateModalTransform(); }
+function dragger(get, set) { return (e) => { if (e.target.closest('button')) return; const [x0, y0] = get(); const sX = e.clientX - x0, sY = e.clientY - y0; const move = me => set(me.clientX - sX, me.clientY - sY); const up = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); }; window.addEventListener('mousemove', move); window.addEventListener('mouseup', up); }; }
+const startDrag = dragger(() => [posX, posY], (x, y) => { posX = x; posY = y; updateTransform(); });
+const startModalDrag = dragger(() => [mPosX, mPosY], (x, y) => { mPosX = x; mPosY = y; updateModalTransform(); });
+function fitGraph() { const svg = document.querySelector('#modalGraph svg'); if (!svg) return; const c = document.getElementById('modalViewport'); const b = svg.getBBox(); mScale = Math.min((c.clientWidth - 100) / b.width, (c.clientHeight - 100) / b.height, 1.2); mPosX = 50; mPosY = 50; updateModalTransform(); }
+function toggleModal(show) {
+    if (show && (isRequester() || !canShowExplanation())) return;
+    const m = document.getElementById('graphModal');
+    if (!show) { m.classList.add('hidden'); return; }
+    m.classList.remove('hidden');
+    if (lastMermaid) { const out = document.getElementById('modalGraph'); out.innerHTML = ''; const d = document.createElement('div'); d.className = 'mermaid'; d.textContent = lastMermaid; out.appendChild(d); mermaid.run({ nodes: [d] }).then(fitGraph); }
+}
+
+function handleFile(input) {
+    const file = input.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => { policyText = e.target.result; policyName = file.name; reparse(); };
+    reader.readAsText(file);
+}
+function reparse() {
+    if (!policyText) return;
+    last = null; model = null; exg = null;
+    clearGraphs();
+    document.getElementById('metricsArea').replaceChildren();
+    document.getElementById('policyTree').replaceChildren();
+    document.getElementById('attrForm').replaceChildren();
+    document.getElementById('nodeCount').textContent = '0';
+    document.getElementById('exportBtn').disabled = true;
+    document.getElementById('pdpDecision').value = '';
+    try {
+        model = EXG.parsePolicy(policyText, { mustBePresent: document.getElementById('strictMode').checked });
+        const t0 = performance.now(); exg = EXG.buildEXG(model); model.buildMs = performance.now() - t0;
+    } catch (err) { alert('Cannot parse policy: ' + err.message); return; }
+    renderTree(); renderForm();
+}
+function renderTree() {
+    const lines = [];
+    (function walk(n, d) {
+        lines.push(`<div style="padding-left:${d * 10}px" class="whitespace-nowrap"><span class="text-slate-300">└</span> <b class="text-slate-700">${n.kind}</b> <span class="text-indigo-500 font-semibold">${esc(n.id)}</span> ${n.alg ? `<span class="text-slate-400">[${n.alg}]</span>` : `<span class="text-slate-400">${n.effect === 'D' ? 'Deny' : 'Permit'}</span>`}</div>`);
+        (n.children || []).forEach(c => walk(c, d + 1));
+    })(model.root, 0);
+    document.getElementById('policyTree').innerHTML = lines.join('');
+    document.getElementById('nodeCount').innerText = `${exg.V.length} EXG nodes · ${model.rules.length} rules`;
+}
+function renderForm() {
+    const f = document.getElementById('attrForm');
+    const attrs = Object.keys(model.attributes).sort();
+    f.innerHTML = attrs.map(a => `<div><label class="attr-label">${esc(a)}</label><input list="dl_${esc(a)}" data-attr="${esc(a)}" class="attr-input req-attr"><datalist id="dl_${esc(a)}">${model.attributes[a].map(v => `<option value="${esc(v)}">`).join('')}</datalist></div>`).join('');
+}
+function getRequest() {
+    const req = {};
+    document.querySelectorAll('.req-attr').forEach(i => {
+        const v = i.value.trim(); if (v === '') return;
+        const parts = v.split(',').map(x => x.trim()).filter(Boolean);
+        req[i.dataset.attr] = (i.dataset.attr === model.options.contextAttribute || parts.length > 1) ? parts : parts[0];
+    });
+    return req;
+}
+function resetAttrs() { document.querySelectorAll('.req-attr').forEach(i => i.value = ''); }
+
+function runAnalysis() {
+    if (isRequester()) return;
+    if (!model) return alert('Please import a policy first.');
+    const request = getRequest();
+    const t0 = performance.now();
+    const ev = EXG.evaluate(model, request);
+    const t1 = performance.now();
+    const ex = EXG.explain(exg, ev);
+    const t2 = performance.now();
+    const checks = ex.keepSets.slice(0, 50).map((E, i) => Object.assign({ rules: ex.alternatives[i] }, EXG.checkExplanation(model, request, ev.decision, E)));
+    const pdp = document.getElementById('pdpDecision').value || null;
+    const c0 = performance.now();
+    const certificates = EXG.retainedCertificates(model, ev);
+    const certificateMs = performance.now() - c0;
+    last = { request, ev, ex, checks, certificates, pdp, pdpAgrees: pdp ? pdp === EXG.visible(ev.decision) : null, timing: { buildEXG_ms: model.buildMs, evaluate_ms: t1 - t0, explain_ms: t2 - t1, certificates_ms: certificateMs } };
+    clearGraphs(); redraw(); showText();
+    const b = document.getElementById('exportBtn'); b.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-slate-800'); b.classList.add('bg-emerald-600'); b.disabled = !canShowExplanation();
+}
+
+function bar(v) {
+    if (v === 'P' || v === 'Match' || v === 'True') return v === 'P' ? 'P' : 'T';
+    if (v === 'D') return 'D';
+    if (v === 'NA' || v === 'NoMatch' || v === 'False' || v === 'NotEvaluated') return v === 'NA' ? 'NA' : 'F';
+    return 'IND';
+}
+const isRequester = () => document.getElementById('audience').value === 'requester';
+const canShowExplanation = () => !!last && last.pdpAgrees !== false;
+function clearGraphs() {
+    lastMermaid = '';
+    toggleModal(false);
+    document.getElementById('graphOutput').replaceChildren();
+    document.getElementById('modalGraph').replaceChildren();
+}
+function setAudience() {
+    const requester = isRequester();
+    for (const id of ['adminToolbar', 'adminInputs', 'adminGraph']) {
+        document.getElementById(id).style.display = requester ? 'none' : '';
+    }
+    document.getElementById('explanationPanel').style.gridColumn = requester ? '1 / -1' : '';
+    document.getElementById('requesterExport').hidden = !requester || !canShowExplanation();
+    clearGraphs();
+    if (!requester) redraw();
+    showText();
+}
+function redraw() {
+    if (isRequester() || !canShowExplanation()) return;
+    const { ev, ex } = last;
+    const onPath = new Set();
+    ex.paths.forEach(p => p.forEach(n => onPath.add(n.type + ':' + n.id)));
+    const only = document.getElementById('onlyExpl').checked;
+    let def = 'flowchart BT\n';
+    const nid = (v) => 'n' + v.idx;
+    const keyOf = (v) => v.type === 'Decision' ? 'Decision:Decision' : v.type === 'Target' ? 'Target:Target(' + v.ref.id + ')' : v.type === 'Condition' ? 'Condition:Condition(' + v.ref.id + ')' : v.type === 'CombiningAlg' ? 'CombiningAlg:' + v.ref.alg + '(' + v.ref.id + ')' : v.type + ':' + v.ref.id;
+    const shown = new Set();
+    for (const v of exg.V) {
+        const k = keyOf(v), hot = onPath.has(k);
+        if (only && !hot) continue;
+        shown.add(v.idx);
+        let val, label = v.type === 'Decision' ? 'Decision' : v.ref.id, extra = '';
+        if (v.type === 'Decision') val = ev.decision;
+        else { const L = ev.lab[v.ref.uid]; if (!L) continue;
+            if (v.type === 'Target') { val = L.target.val; extra = (L.target.evidence || []).map(e => `${e.attr}${e.expected !== undefined ? '=' + e.expected : ''}`).join(', '); }
+            else if (v.type === 'Condition') { val = L.condition.val; extra = (L.condition.evidence || []).map(e => e.attr + (e.missing ? ' (missing)' : '')).join(', '); }
+            else if (v.type === 'CombiningAlg') { val = L.combined || 'NA'; label = v.ref.alg; }
+            else val = L.value; }
+        const txt = EXG.VAL_TEXT[val] || val;
+        def += `${nid(v)}["<div class='nodeLabel'><div class='node-main'><small>${v.type}</small><b>${esc(label)}</b>${extra ? `<i>${esc(extra)}</i>` : ''}</div><div class='status-bar bar-${bar(val)}'>${esc(txt)}</div></div>"]:::${hot ? 'hot' : 'cold'}\n`;
+    }
+    for (const [a, b] of exg.Eeval) if (shown.has(a) && shown.has(b)) def += `${nid(exg.V[a])} --> ${nid(exg.V[b])}\n`;
+    def += 'classDef hot stroke:#4f46e5,stroke-width:4px;\nclassDef cold stroke:#cbd5e1,stroke-dasharray: 4 4,opacity:0.55;\n';
+    lastMermaid = def;
+    const out = document.getElementById('graphOutput'); out.innerHTML = '';
+    const d = document.createElement('div'); d.className = 'mermaid'; d.textContent = def; out.appendChild(d);
+    mermaid.run({ nodes: [d] }).then(() => { posX = 40; posY = 40; scale = 0.6; updateTransform(); });
+}
+function showText() {
+    if (!last) return;
+    const { ev, ex, checks, certificates, timing, pdp, pdpAgrees } = last;
+    if (isRequester()) {
+        const output = document.getElementById('metricsArea');
+        if (!canShowExplanation()) {
+            output.textContent = 'An explanation is unavailable.';
+            return;
+        }
+        const { decision, message } = EXG.requesterExport(ex);
+        output.innerHTML = `<div><strong>${esc(decision)}</strong><p>${esc(message)}</p></div>`;
+        return;
+    }
+    if (pdpAgrees === false) {
+        document.getElementById('metricsArea').innerHTML = `<div class="p-4 rounded-2xl border-2 border-amber-500 text-amber-700 text-sm"><b>No explanation produced.</b><br>The PDP returned <b>${esc(pdp)}</b>, but the reference evaluation gives <b>${EXG.visible(ev.decision)}</b> (${EXG.VAL_TEXT[ev.decision]}). Check the request attributes, the policy version and the attribute handling mode.</div>`;
+        return;
+    }
+    const vis = EXG.visible(ev.decision);
+    const color = vis === 'Permit' ? 'text-emerald-600' : vis === 'Deny' ? 'text-rose-600' : vis === 'Indeterminate' ? 'text-amber-500' : 'text-slate-400';
+    const valid = checks.filter(c => c.sufficient && c.minimal).length;
+    const lens = ex.paths.map(p => p.length);
+    document.getElementById('metricsArea').innerHTML = `
+      <div class="p-4 rounded-2xl border-2 border-current ${color}"><p class="text-[10px] font-black opacity-60 uppercase mb-1">Decision</p><p class="text-4xl font-black">${vis}</p><p class="text-[11px] font-mono">${EXG.VAL_TEXT[ev.decision]}</p></div>
+      <pre class="expl bg-slate-50 rounded-xl p-3 border">${esc(EXG.render(ex, 'admin'))}</pre>
+      <div class="text-[11px] space-y-1">
+        <p>${certificates.status === 'complete' ? certificates.sets.length + ' minimal retained-node certificates (full search)' : certificates.status === 'work-limit' ? 'Certificate search reached its work limit.' : 'NotApplicable uses why-not evidence.'}</p>
+        ${certificates.sets.length ? `<details><summary>Show retained nodes</summary>
+          <ol class="list-decimal pl-4">${certificates.sets.slice(0, 20).map(set =>
+            '<li>' + set.map(esc).join(', ') + '</li>').join('')}</ol>
+          ${certificates.sets.length > 20 ? '<p>Download the audit export for the full list.</p>' : ''}
+        </details>` : ''}
+        <div class="flex justify-between"><span>Alternatives in the explanation</span><b>${ex.altCount}</b></div>
+        <div class="flex justify-between"><span>Checked (sufficient and minimal)</span><b>${ev.decision === 'NA' ? 'n/a (why-not)' : valid + ' / ' + checks.length}</b></div>
+        <div class="flex justify-between"><span>Explanation paths</span><b>${ex.paths.length}</b></div>
+        <div class="flex justify-between"><span>Path length (nodes)</span><b>${Math.min(...lens)}–${Math.max(...lens)}</b></div>
+        <div class="flex justify-between"><span>EXG nodes / rules</span><b>${exg.V.length} / ${model.rules.length}</b></div>
+        <div class="flex justify-between"><span>Build EXG (once)</span><b>${timing.buildEXG_ms.toFixed(3)} ms</b></div>
+        <div class="flex justify-between"><span>Evaluate + explain</span><b>${(timing.evaluate_ms + timing.explain_ms).toFixed(3)} ms</b></div>
+        <div class="flex justify-between"><span>Certificate search</span><b>${timing.certificates_ms.toFixed(3)} ms</b></div>
+        <p class="text-[9px] text-slate-400">Timings exclude graph rendering.</p></div>`;
+}
+function exportResults() {
+    if (!canShowExplanation()) return;
+    const { request, ex, checks, certificates, timing } = last;
+    const requester = isRequester();
+    const data = requester ? EXG.requesterExport(ex) : EXG.administratorExport({
+        model, policyName, policyText, request, explanation: ex, certificates, checks, timing, pdpDecision: last.pdp,
+    });
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = requester ? 'EXG_requester_message.json' : `EXG_${model.root.id}_${Date.now()}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 0);
+}
+mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose', flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis', nodeSpacing: 40, rankSpacing: 60 } });
+</script>
+</body>
+</html>

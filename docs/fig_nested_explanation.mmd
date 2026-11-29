@@ -1,0 +1,21 @@
+flowchart BT
+  n0["PolicySet<br/><b>PS-01</b><br/>Indeterminate{DP}"]
+  n1["CombiningAlg<br/><b>deny-overrides</b><br/>Indeterminate{DP}"]
+  n13["Policy<br/><b>P-03</b><br/>Indeterminate{DP}"]
+  n14["Target<br/><b>P-03</b><br/><i>resource-type = record</i><br/>Match"]
+  n15["CombiningAlg<br/><b>deny-overrides</b><br/>Indeterminate{DP}"]
+  n16["Rule<br/><b>r031</b><br/>Indeterminate{D}"]
+  n17["Condition<br/><b>r031</b><br/><i>location missing</i><br/>Indeterminate"]
+  n18["Rule<br/><b>r032</b><br/>Permit"]
+  n19["Decision<br/><b>Decision</b><br/>Indeterminate{DP}"]
+  n1 --> n0
+  n14 --> n13
+  n15 --> n13
+  n17 --> n16
+  n16 --> n15
+  n18 --> n15
+  n13 --> n1
+  n0 --> n19
+  o0["PolicySet<br/><b>PS-02</b><br/>Permit<br/><i>not decisive</i>"]:::cold
+  o0 -.-> n1
+  classDef cold stroke-dasharray: 4 4,opacity:0.6;

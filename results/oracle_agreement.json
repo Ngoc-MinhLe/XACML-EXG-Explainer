@@ -1,0 +1,98 @@
+[
+ {
+  "run": "FMS_lenient",
+  "policyVariant": "simplified",
+  "requests": 458752,
+  "agree": 458752,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "FMS_lenient",
+  "policyVariant": "xacml3",
+  "requests": 458752,
+  "agree": 458752,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "FMS_strict",
+  "policyVariant": "simplified",
+  "requests": 1561275,
+  "agree": 1561275,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "FMS_strict",
+  "policyVariant": "xacml3",
+  "requests": 1561275,
+  "agree": 1561275,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "HACS_lenient",
+  "policyVariant": "simplified",
+  "requests": 3024,
+  "agree": 3024,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "HACS_lenient",
+  "policyVariant": "xacml3",
+  "requests": 3024,
+  "agree": 3024,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "HACS_strict",
+  "policyVariant": "simplified",
+  "requests": 23040,
+  "agree": 23040,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "HACS_strict",
+  "policyVariant": "xacml3",
+  "requests": 23040,
+  "agree": 23040,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "SIS_lenient",
+  "policyVariant": "simplified",
+  "requests": 288,
+  "agree": 288,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "SIS_lenient",
+  "policyVariant": "xacml3",
+  "requests": 288,
+  "agree": 288,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "SIS_strict",
+  "policyVariant": "simplified",
+  "requests": 1260,
+  "agree": 1260,
+  "lengthMatches": true,
+  "firstDifference": null
+ },
+ {
+  "run": "SIS_strict",
+  "policyVariant": "xacml3",
+  "requests": 1260,
+  "agree": 1260,
+  "lengthMatches": true,
+  "firstDifference": null
+ }
+]

@@ -1,0 +1,15 @@
+<Policy xmlns="urn:oasis:names:tc:xacml:3.0:core:schema:wd-17" PolicyId="P10" Version="1.0" RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+  <Target/>
+  <Rule RuleId="R17" Effect="Deny">
+    <Target><AnyOf><AllOf><Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+      <AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">restricted</AttributeValue>
+      <AttributeDesignator Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource" AttributeId="classification" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
+    </Match></AllOf></AnyOf></Target>
+  </Rule>
+  <Rule RuleId="R18" Effect="Deny">
+    <Target><AnyOf><AllOf><Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+      <AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">closed</AttributeValue>
+      <AttributeDesignator Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource" AttributeId="schedule" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
+    </Match></AllOf></AnyOf></Target>
+  </Rule>
+</Policy>

@@ -1,0 +1,42 @@
+digraph Explanation {
+  graph [bgcolor="white", pad=0.03, nodesep=0.18, ranksep=0.20, fontname="DejaVu Sans", newrank=true, splines=line];
+  node [shape=box, width=2.14, height=0.50, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.085,0.065", fontcolor="#182536"];
+  edge [arrowsize=0.49, penwidth=1.05, color="#334155"];
+  subgraph cluster_deny {
+    label="(a) Deny case"; labelloc=b; labeljust=c; fontsize=14; fontcolor="#641B30";
+    style="rounded,filled"; color="#922C45"; fillcolor="#FAFBFC"; margin=13;
+    deny_request [group="deny", label="Request · role: staff\nresource: confidential", shape=note, fillcolor="#E8F1FA", color="#446888"];
+    deny_evidence [group="deny", label="Condition: True\nresource = confidential", fillcolor="#FFF3DA", color="#9B631E"];
+    deny_rule [group="deny", label="DenyConfidential\nDeny", fillcolor="#FCE8ED", color="#922C45", fontcolor="#641B30"];
+    deny_combine [group="deny", label="example-policy\ndeny-overrides", fillcolor="#EEE8F8", color="#654783"];
+    deny_decision [group="deny", label="Deny", shape=oval, fillcolor="#922C45", color="#922C45", fontcolor="white", width=1.08, penwidth=1.5];
+    deny_inactive [group="deny", label="PermitAdmin\nTarget: NoMatch → NotApplicable", shape=plaintext, width=2.46, fontcolor="#475467", fontsize=10];
+    deny_request:s -> deny_evidence:n [style=dotted, color="#64748B"];
+    deny_evidence:s -> deny_rule:n;
+    deny_rule:s -> deny_combine:n;
+    deny_combine:s -> deny_decision:n [color="#922C45"];
+    deny_decision -> deny_inactive [style=invis];
+  }
+  subgraph cluster_permit {
+    label="(b) Permit case"; labelloc=b; labeljust=c; fontsize=14; fontcolor="#124733";
+    style="rounded,filled"; color="#186249"; fillcolor="#FAFBFC"; margin=13;
+    permit_request [group="permit", label="Request · role: admin\nresource: public", shape=note, fillcolor="#E8F1FA", color="#446888"];
+    permit_evidence [group="permit", label="Target: Match\nrole = admin", fillcolor="#FFF3DA", color="#9B631E"];
+    permit_rule [group="permit", label="PermitAdmin\nPermit", fillcolor="#E1F5EC", color="#186249", fontcolor="#124733"];
+    permit_combine [group="permit", label="example-policy\ndeny-overrides", fillcolor="#EEE8F8", color="#654783"];
+    permit_decision [group="permit", label="Permit", shape=oval, fillcolor="#186249", color="#186249", fontcolor="white", width=1.08, penwidth=1.5];
+    permit_inactive [group="permit", label="DenyConfidential\nCondition: False → NotApplicable", shape=plaintext, width=2.46, fontcolor="#475467", fontsize=10];
+    permit_request:s -> permit_evidence:n [style=dotted, color="#64748B"];
+    permit_evidence:s -> permit_rule:n;
+    permit_rule:s -> permit_combine:n;
+    permit_combine:s -> permit_decision:n [color="#186249"];
+    permit_decision -> permit_inactive [style=invis];
+  }
+  {rank=same; deny_request; permit_request;}
+  {rank=same; deny_evidence; permit_evidence;}
+  {rank=same; deny_rule; permit_rule;}
+  {rank=same; deny_combine; permit_combine;}
+  {rank=same; deny_decision; permit_decision;}
+  {rank=same; deny_inactive; permit_inactive;}
+  deny_request -> permit_request [style=invis];
+}

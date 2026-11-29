@@ -1,0 +1,70 @@
+{
+  "engine": "7.1.0",
+  "caseId": "administrator-diagnosis",
+  "policy": "policies/examples/nested_example_xacml3.xml",
+  "request": {
+    "role": "physician",
+    "resource-type": "record"
+  },
+  "internalDecision": "IndDP",
+  "visibleDecision": "Indeterminate",
+  "missingAttribute": "location",
+  "paths": [
+    [
+      [
+        "Condition(r031)",
+        "Ind"
+      ],
+      [
+        "r031",
+        "IndD"
+      ],
+      [
+        "deny-overrides(P-03)",
+        "IndDP"
+      ],
+      [
+        "P-03",
+        "IndDP"
+      ],
+      [
+        "deny-overrides(PS-01)",
+        "IndDP"
+      ],
+      [
+        "PS-01",
+        "IndDP"
+      ],
+      [
+        "Decision",
+        "IndDP"
+      ]
+    ],
+    [
+      [
+        "r032",
+        "P"
+      ],
+      [
+        "deny-overrides(P-03)",
+        "IndDP"
+      ],
+      [
+        "P-03",
+        "IndDP"
+      ],
+      [
+        "deny-overrides(PS-01)",
+        "IndDP"
+      ],
+      [
+        "PS-01",
+        "IndDP"
+      ],
+      [
+        "Decision",
+        "IndDP"
+      ]
+    ]
+  ]
+}

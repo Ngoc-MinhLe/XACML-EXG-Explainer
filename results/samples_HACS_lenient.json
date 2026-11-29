@@ -1,0 +1,537 @@
+[
+ {
+  "request": {
+   "action": "inject",
+   "context": [],
+   "dept": "admin",
+   "mode": "emergency",
+   "resource": "billing",
+   "role": "clerk",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R21 (Permit), Rule R25 (Permit)\n  also applicable but not decisive under deny-overrides: Policy Admin-Policy (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "inject",
+   "context": [],
+   "dept": "medical",
+   "mode": "__other__",
+   "resource": "medical-record",
+   "role": "visitor",
+   "zone": "__other__"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R23"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(R23) -> R23 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R23 (Effect=Deny) -> Deny  [Target=Match: role=\"visitor\" matches \"visitor\"]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "inject",
+   "context": [
+    "assigned-patient"
+   ],
+   "dept": "admin",
+   "mode": "__other__",
+   "resource": "billing",
+   "role": "nurse",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)\n  also applicable but not decisive under deny-overrides: Policy Nursing-Policy (Permit), Policy Admin-Policy (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "inject",
+   "context": [
+    "assigned-patient"
+   ],
+   "dept": "__other__",
+   "mode": "emergency",
+   "resource": "__other__",
+   "role": "doctor",
+   "zone": "__other__"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Physician-Policy/R1"
+   ],
+   [
+    "HACS-Hospital-Complex/Physician-Policy/R2"
+   ],
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R21"
+   ],
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R25"
+   ]
+  ],
+  "altCount": 4,
+  "paths": [
+   "Target(Physician-Policy) -> Physician-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "R1 -> permit-overrides(Physician-Policy) -> Physician-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "Condition(R2) -> R2 -> permit-overrides(Physician-Policy) -> Physician-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "Target(R21) -> R21 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "R25 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Permit\n  2 alternative causes (each is sufficient on its own): {Physician-Policy} or {Emergency-Policy}\n  Policy Physician-Policy [permit-overrides] -> Permit  (Target=Match: role=\"doctor\" matches \"doctor\")\n    2 alternative causes (each is sufficient on its own): {R1} or {R2}\n    Rule R1 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R2 (Effect=Permit) -> Permit  [Condition=True: context=[\"assigned-patient\"]]\n  Policy Emergency-Policy [deny-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R21} or {R25}\n    Rule R21 (Effect=Permit) -> Permit  [Target=Match: mode=\"emergency\" matches \"emergency\"]\n    Rule R25 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "inject",
+   "context": [
+    "code-red"
+   ],
+   "dept": "medical",
+   "mode": "emergency",
+   "resource": "medical-record",
+   "role": "director",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R22"
+   ],
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Condition(R22) -> R22 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    2 alternative causes (each is sufficient on its own): {R22} or {R24}\n    Rule R22 (Effect=Deny) -> Deny  [Condition=True: context=[\"code-red\"]]\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R21 (Permit), Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "inject",
+   "context": [
+    "code-red"
+   ],
+   "dept": "__other__",
+   "mode": "__other__",
+   "resource": "__other__",
+   "role": "__other__",
+   "zone": "__other__"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R22"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Condition(R22) -> R22 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R22 (Effect=Deny) -> Deny  [Condition=True: context=[\"code-red\"]]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "inject",
+   "context": [
+    "assigned-patient",
+    "code-red"
+   ],
+   "dept": "medical",
+   "mode": "__other__",
+   "resource": "medical-record",
+   "role": "visitor",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R22"
+   ],
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R23"
+   ],
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Condition(R22) -> R22 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "Target(R23) -> R23 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    3 alternative causes (each is sufficient on its own): {R22} or {R23} or {R24}\n    Rule R22 (Effect=Deny) -> Deny  [Condition=True: context=[\"assigned-patient\",\"code-red\"]]\n    Rule R23 (Effect=Deny) -> Deny  [Target=Match: role=\"visitor\" matches \"visitor\"]\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "schedule",
+   "context": [],
+   "dept": "admin",
+   "mode": "__other__",
+   "resource": "billing",
+   "role": "lab-tech",
+   "zone": "__other__"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Lab-Policy/R15"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Lab-Policy) -> Lab-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "R15 -> deny-overrides(Lab-Policy) -> Lab-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Lab-Policy [deny-overrides] -> Deny  (Target=Match: role=\"lab-tech\" matches \"lab-tech\")\n    Rule R15 (Effect=Deny) -> Deny  [no target/condition (always applicable)]\n    also applicable but not decisive under deny-overrides: Rule R11 (Permit), Rule R12 (Permit), Rule R13 (Permit), Rule R14 (Permit)\n  also applicable but not decisive under deny-overrides: Policy Admin-Policy (Permit), Policy Emergency-Policy (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "schedule",
+   "context": [],
+   "dept": "__other__",
+   "mode": "emergency",
+   "resource": "__other__",
+   "role": "doctor",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R21 (Permit), Rule R25 (Permit)\n  also applicable but not decisive under deny-overrides: Policy Physician-Policy (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "schedule",
+   "context": [
+    "assigned-patient"
+   ],
+   "dept": "medical",
+   "mode": "emergency",
+   "resource": "medical-record",
+   "role": "clerk",
+   "zone": "__other__"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R21"
+   ],
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R25"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Target(R21) -> R21 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "R25 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Permit\n  Policy Emergency-Policy [deny-overrides] -> Permit\n    2 alternative causes (each is sufficient on its own): {R21} or {R25}\n    Rule R21 (Effect=Permit) -> Permit  [Target=Match: mode=\"emergency\" matches \"emergency\"]\n    Rule R25 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "schedule",
+   "context": [
+    "assigned-patient"
+   ],
+   "dept": "__other__",
+   "mode": "__other__",
+   "resource": "__other__",
+   "role": "__other__",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "schedule",
+   "context": [
+    "code-red"
+   ],
+   "dept": "medical",
+   "mode": "__other__",
+   "resource": "medical-record",
+   "role": "nurse",
+   "zone": "__other__"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R22"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Condition(R22) -> R22 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R22 (Effect=Deny) -> Deny  [Condition=True: context=[\"code-red\"]]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)\n  also applicable but not decisive under deny-overrides: Policy Nursing-Policy (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "schedule",
+   "context": [
+    "assigned-patient",
+    "code-red"
+   ],
+   "dept": "admin",
+   "mode": "__other__",
+   "resource": "billing",
+   "role": "lab-tech",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Lab-Policy/R15"
+   ],
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R22"
+   ],
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Lab-Policy) -> Lab-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "R15 -> deny-overrides(Lab-Policy) -> Lab-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "Condition(R22) -> R22 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  2 alternative causes (each is sufficient on its own): {Lab-Policy} or {Emergency-Policy}\n  Policy Lab-Policy [deny-overrides] -> Deny  (Target=Match: role=\"lab-tech\" matches \"lab-tech\")\n    Rule R15 (Effect=Deny) -> Deny  [no target/condition (always applicable)]\n    also applicable but not decisive under deny-overrides: Rule R11 (Permit), Rule R12 (Permit), Rule R13 (Permit), Rule R14 (Permit)\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    2 alternative causes (each is sufficient on its own): {R22} or {R24}\n    Rule R22 (Effect=Deny) -> Deny  [Condition=True: context=[\"assigned-patient\",\"code-red\"]]\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)\n  also applicable but not decisive under deny-overrides: Policy Admin-Policy (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "schedule",
+   "context": [
+    "assigned-patient",
+    "code-red"
+   ],
+   "dept": "__other__",
+   "mode": "emergency",
+   "resource": "__other__",
+   "role": "director",
+   "zone": "__other__"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R22"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Condition(R22) -> R22 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R22 (Effect=Deny) -> Deny  [Condition=True: context=[\"assigned-patient\",\"code-red\"]]\n    also applicable but not decisive under deny-overrides: Rule R21 (Permit), Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [],
+   "dept": "medical",
+   "mode": "emergency",
+   "resource": "medical-record",
+   "role": "clerk",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R21 (Permit), Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [],
+   "dept": "__other__",
+   "mode": "__other__",
+   "resource": "__other__",
+   "role": "visitor",
+   "zone": "__other__"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R23"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(R23) -> R23 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R23 (Effect=Deny) -> Deny  [Target=Match: role=\"visitor\" matches \"visitor\"]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [
+    "assigned-patient"
+   ],
+   "dept": "medical",
+   "mode": "__other__",
+   "resource": "medical-record",
+   "role": "nurse",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)\n  also applicable but not decisive under deny-overrides: Policy Nursing-Policy (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [
+    "code-red"
+   ],
+   "dept": "admin",
+   "mode": "__other__",
+   "resource": "billing",
+   "role": "doctor",
+   "zone": "__other__"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R22"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Condition(R22) -> R22 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R22 (Effect=Deny) -> Deny  [Condition=True: context=[\"code-red\"]]\n    also applicable but not decisive under deny-overrides: Rule R25 (Permit)\n  also applicable but not decisive under deny-overrides: Policy Physician-Policy (Permit), Policy Admin-Policy (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [
+    "code-red"
+   ],
+   "dept": "__other__",
+   "mode": "emergency",
+   "resource": "__other__",
+   "role": "director",
+   "zone": "biohazard"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R22"
+   ],
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R24"
+   ]
+  ],
+  "altCount": 2,
+  "paths": [
+   "Condition(R22) -> R22 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision",
+   "Target(R24) -> R24 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    2 alternative causes (each is sufficient on its own): {R22} or {R24}\n    Rule R22 (Effect=Deny) -> Deny  [Condition=True: context=[\"code-red\"]]\n    Rule R24 (Effect=Deny) -> Deny  [Target=Match: zone=\"biohazard\" matches \"biohazard\"]\n    also applicable but not decisive under deny-overrides: Rule R21 (Permit), Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [
+    "assigned-patient",
+    "code-red"
+   ],
+   "dept": "medical",
+   "mode": "emergency",
+   "resource": "billing",
+   "role": "__other__",
+   "zone": "__other__"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "HACS-Hospital-Complex/Emergency-Policy/R22"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Condition(R22) -> R22 -> deny-overrides(Emergency-Policy) -> Emergency-Policy -> deny-overrides(HACS-Hospital-Complex) -> HACS-Hospital-Complex -> Decision"
+  ],
+  "admin": "PolicySet HACS-Hospital-Complex [deny-overrides] -> Deny\n  Policy Emergency-Policy [deny-overrides] -> Deny\n    Rule R22 (Effect=Deny) -> Deny  [Condition=True: context=[\"assigned-patient\",\"code-red\"]]\n    also applicable but not decisive under deny-overrides: Rule R21 (Permit), Rule R25 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ }
+]

@@ -1,0 +1,573 @@
+[
+ {
+  "request": {
+   "action": "delete-user",
+   "context": [],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Permit\n  Policy Library-Policy [deny-overrides] -> Permit  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12} or {R14} or {R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "delete-user",
+   "context": [
+    "overdue"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R13"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Deny\n  Policy Library-Policy [deny-overrides] -> Deny  (Target=Match: dept=\"library\" matches \"library\")\n    Rule R13 (Effect=Deny) -> Deny  [Condition=True: context=[\"overdue\"]]\n    also applicable but not decisive under deny-overrides: Rule R12 (Permit), Rule R14 (Permit), Rule R15 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "delete-user",
+   "context": [
+    "self-record"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Permit\n  Policy Library-Policy [deny-overrides] -> Permit  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12} or {R14} or {R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "delete-user",
+   "context": [
+    "overdue",
+    "self-record"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R13"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Deny\n  Policy Library-Policy [deny-overrides] -> Deny  (Target=Match: dept=\"library\" matches \"library\")\n    Rule R13 (Effect=Deny) -> Deny  [Condition=True: context=[\"overdue\",\"self-record\"]]\n    also applicable but not decisive under deny-overrides: Rule R12 (Permit), Rule R14 (Permit), Rule R15 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "delete-user",
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Indeterminate{DP}",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12",
+    "SIS-University-Portal/Library-Policy/R13"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R13",
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R13",
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Indeterminate{DP}\n  Policy Library-Policy [deny-overrides] -> Indeterminate{DP}  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12 + R13} or {R13 + R14} or {R13 + R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R13 (Effect=Deny) -> Indeterminate{D}  [Condition=Ind: context is missing (MustBePresent)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "The request could not be evaluated."
+ },
+ {
+  "request": {
+   "action": "edit-grade",
+   "context": [],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Permit\n  Policy Library-Policy [deny-overrides] -> Permit  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12} or {R14} or {R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "edit-grade",
+   "context": [
+    "overdue"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R13"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Deny\n  Policy Library-Policy [deny-overrides] -> Deny  (Target=Match: dept=\"library\" matches \"library\")\n    Rule R13 (Effect=Deny) -> Deny  [Condition=True: context=[\"overdue\"]]\n    also applicable but not decisive under deny-overrides: Rule R12 (Permit), Rule R14 (Permit), Rule R15 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "edit-grade",
+   "context": [
+    "self-record"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Permit\n  Policy Library-Policy [deny-overrides] -> Permit  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12} or {R14} or {R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "edit-grade",
+   "context": [
+    "overdue",
+    "self-record"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R13"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Deny\n  Policy Library-Policy [deny-overrides] -> Deny  (Target=Match: dept=\"library\" matches \"library\")\n    Rule R13 (Effect=Deny) -> Deny  [Condition=True: context=[\"overdue\",\"self-record\"]]\n    also applicable but not decisive under deny-overrides: Rule R12 (Permit), Rule R14 (Permit), Rule R15 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "edit-grade",
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Indeterminate{DP}",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12",
+    "SIS-University-Portal/Library-Policy/R13"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R13",
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R13",
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Indeterminate{DP}\n  Policy Library-Policy [deny-overrides] -> Indeterminate{DP}  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12 + R13} or {R13 + R14} or {R13 + R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R13 (Effect=Deny) -> Indeterminate{D}  [Condition=Ind: context is missing (MustBePresent)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "The request could not be evaluated."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Permit\n  Policy Library-Policy [deny-overrides] -> Permit  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12} or {R14} or {R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [
+    "overdue"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R13"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Deny\n  Policy Library-Policy [deny-overrides] -> Deny  (Target=Match: dept=\"library\" matches \"library\")\n    Rule R13 (Effect=Deny) -> Deny  [Condition=True: context=[\"overdue\"]]\n    also applicable but not decisive under deny-overrides: Rule R12 (Permit), Rule R14 (Permit), Rule R15 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [
+    "self-record"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Permit\n  Policy Library-Policy [deny-overrides] -> Permit  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12} or {R14} or {R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "context": [
+    "overdue",
+    "self-record"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R13"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Deny\n  Policy Library-Policy [deny-overrides] -> Deny  (Target=Match: dept=\"library\" matches \"library\")\n    Rule R13 (Effect=Deny) -> Deny  [Condition=True: context=[\"overdue\",\"self-record\"]]\n    also applicable but not decisive under deny-overrides: Rule R12 (Permit), Rule R14 (Permit), Rule R15 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "action": "__other__",
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Indeterminate{DP}",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12",
+    "SIS-University-Portal/Library-Policy/R13"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R13",
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R13",
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Indeterminate{DP}\n  Policy Library-Policy [deny-overrides] -> Indeterminate{DP}  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12 + R13} or {R13 + R14} or {R13 + R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R13 (Effect=Deny) -> Indeterminate{D}  [Condition=Ind: context is missing (MustBePresent)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "The request could not be evaluated."
+ },
+ {
+  "request": {
+   "context": [],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Permit\n  Policy Library-Policy [deny-overrides] -> Permit  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12} or {R14} or {R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "context": [
+    "overdue"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R13"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Deny\n  Policy Library-Policy [deny-overrides] -> Deny  (Target=Match: dept=\"library\" matches \"library\")\n    Rule R13 (Effect=Deny) -> Deny  [Condition=True: context=[\"overdue\"]]\n    also applicable but not decisive under deny-overrides: Rule R12 (Permit), Rule R14 (Permit), Rule R15 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "context": [
+    "self-record"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Permit",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Permit\n  Policy Library-Policy [deny-overrides] -> Permit  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12} or {R14} or {R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "Access permitted."
+ },
+ {
+  "request": {
+   "context": [
+    "overdue",
+    "self-record"
+   ],
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Deny",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R13"
+   ]
+  ],
+  "altCount": 1,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Deny\n  Policy Library-Policy [deny-overrides] -> Deny  (Target=Match: dept=\"library\" matches \"library\")\n    Rule R13 (Effect=Deny) -> Deny  [Condition=True: context=[\"overdue\",\"self-record\"]]\n    also applicable but not decisive under deny-overrides: Rule R12 (Permit), Rule R14 (Permit), Rule R15 (Permit)",
+  "requester": "Access denied by organisational policy. Contact the policy administrator if you need assistance."
+ },
+ {
+  "request": {
+   "dept": "library",
+   "resource": "finance",
+   "role": "alumni"
+  },
+  "decision": "Indeterminate{DP}",
+  "alternatives": [
+   [
+    "SIS-University-Portal/Library-Policy/R12",
+    "SIS-University-Portal/Library-Policy/R13"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R13",
+    "SIS-University-Portal/Library-Policy/R14"
+   ],
+   [
+    "SIS-University-Portal/Library-Policy/R13",
+    "SIS-University-Portal/Library-Policy/R15"
+   ]
+  ],
+  "altCount": 3,
+  "paths": [
+   "Target(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R12 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "Condition(R13) -> R13 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R14 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision",
+   "R15 -> deny-overrides(Library-Policy) -> Library-Policy -> permit-overrides(SIS-University-Portal) -> SIS-University-Portal -> Decision"
+  ],
+  "admin": "PolicySet SIS-University-Portal [permit-overrides] -> Indeterminate{DP}\n  Policy Library-Policy [deny-overrides] -> Indeterminate{DP}  (Target=Match: dept=\"library\" matches \"library\")\n    3 alternative causes (each is sufficient on its own): {R12 + R13} or {R13 + R14} or {R13 + R15}\n    Rule R12 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R13 (Effect=Deny) -> Indeterminate{D}  [Condition=Ind: context is missing (MustBePresent)]\n    Rule R14 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n    Rule R15 (Effect=Permit) -> Permit  [no target/condition (always applicable)]",
+  "requester": "The request could not be evaluated."
+ }
+]
