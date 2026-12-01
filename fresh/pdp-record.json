@@ -1,0 +1,9 @@
+{
+  "implementation": "AuthzForce Core PDP CLI 21.0.1",
+  "observedAtUtc": "2026-12-01T02:29:39.932Z",
+  "inputs": {
+    "policySha256": "91486e9c3cfa85b6719e0d389d9745a788f129f628564dcca184a228711b372a",
+    "requestSha256": "040eac710a7964d6df64b9e4d42c642c6e159d74c85fc4118b80e4ea4f4cb03a"
+  },
+  "responseSha256": "6baa14c3b972ba3a6c0ee65ceb27f189b312d91e39bfce0e6de4daeb214728a3"
+}

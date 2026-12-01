@@ -1,0 +1,180 @@
+{
+  "tool": "XACML-EXG Reasoner",
+  "engineVersion": "7.1.0",
+  "exportedAt": "2026-11-29T03:19:29.472Z",
+  "policy": {
+    "file": "policy.xml",
+    "hash": "73e74e1f8b42e32f",
+    "rootId": "PS-01",
+    "version": "1.0",
+    "strictAttributes": false
+  },
+  "request": {
+    "role": "physician",
+    "resource-type": "record"
+  },
+  "decision": "Indeterminate{DP}",
+  "visibleDecision": "Indeterminate",
+  "pdpDecision": "Indeterminate",
+  "pdpAgrees": true,
+  "explanation": {
+    "alternatives": [
+      [
+        "PS-01/P-03/r031",
+        "PS-01/P-03/r032"
+      ]
+    ],
+    "alternativeCount": 1,
+    "paths": [
+      [
+        {
+          "type": "Target",
+          "id": "Target(P-03)",
+          "value": "Match"
+        },
+        {
+          "type": "Policy",
+          "id": "P-03",
+          "value": "IndDP"
+        },
+        {
+          "type": "CombiningAlg",
+          "id": "deny-overrides(PS-01)",
+          "value": "IndDP"
+        },
+        {
+          "type": "PolicySet",
+          "id": "PS-01",
+          "value": "IndDP"
+        },
+        {
+          "type": "Decision",
+          "id": "Decision",
+          "value": "IndDP"
+        }
+      ],
+      [
+        {
+          "type": "Condition",
+          "id": "Condition(r031)",
+          "value": "Ind"
+        },
+        {
+          "type": "Rule",
+          "id": "r031",
+          "value": "IndD"
+        },
+        {
+          "type": "CombiningAlg",
+          "id": "deny-overrides(P-03)",
+          "value": "IndDP"
+        },
+        {
+          "type": "Policy",
+          "id": "P-03",
+          "value": "IndDP"
+        },
+        {
+          "type": "CombiningAlg",
+          "id": "deny-overrides(PS-01)",
+          "value": "IndDP"
+        },
+        {
+          "type": "PolicySet",
+          "id": "PS-01",
+          "value": "IndDP"
+        },
+        {
+          "type": "Decision",
+          "id": "Decision",
+          "value": "IndDP"
+        }
+      ],
+      [
+        {
+          "type": "Rule",
+          "id": "r032",
+          "value": "P"
+        },
+        {
+          "type": "CombiningAlg",
+          "id": "deny-overrides(P-03)",
+          "value": "IndDP"
+        },
+        {
+          "type": "Policy",
+          "id": "P-03",
+          "value": "IndDP"
+        },
+        {
+          "type": "CombiningAlg",
+          "id": "deny-overrides(PS-01)",
+          "value": "IndDP"
+        },
+        {
+          "type": "PolicySet",
+          "id": "PS-01",
+          "value": "IndDP"
+        },
+        {
+          "type": "Decision",
+          "id": "Decision",
+          "value": "IndDP"
+        }
+      ]
+    ],
+    "administratorText": "PolicySet PS-01 [deny-overrides] -> Indeterminate{DP}\n  Policy P-03 [deny-overrides] -> Indeterminate{DP}  (Target=Match: resource-type=\"record\" matches \"record\")\n    Rule r031 (Effect=Deny) -> Indeterminate{D}  [Condition=Ind: location is missing (MustBePresent)]\n    Rule r032 (Effect=Permit) -> Permit  [no target/condition (always applicable)]\n  also applicable but not decisive under deny-overrides: PolicySet PS-02 (Permit)"
+  },
+  "certificates": {
+    "status": "complete",
+    "sets": [
+      [
+        "PS-01",
+        "PS-01/P-03",
+        "PS-01/P-03/r031",
+        "PS-01/P-03/r032"
+      ],
+      [
+        "PS-01",
+        "PS-01/PS-02",
+        "PS-01/PS-02/P-22",
+        "PS-01/PS-02/P-22/r221",
+        "PS-01/P-03",
+        "PS-01/P-03/r032"
+      ],
+      [
+        "PS-01",
+        "PS-01/PS-02",
+        "PS-01/PS-02/P-21",
+        "PS-01/PS-02/P-21/r211",
+        "PS-01/P-03",
+        "PS-01/P-03/r031"
+      ]
+    ]
+  },
+  "validity": [
+    {
+      "set": [
+        "PS-01",
+        "PS-01/P-03",
+        "PS-01/P-03/r031",
+        "PS-01/P-03/r032"
+      ],
+      "sufficient": true,
+      "minimal": true
+    }
+  ],
+  "identity": {
+    "policySha256": "91486e9c3cfa85b6719e0d389d9745a788f129f628564dcca184a228711b372a",
+    "requestSha256": "040eac710a7964d6df64b9e4d42c642c6e159d74c85fc4118b80e4ea4f4cb03a"
+  },
+  "externalPdp": {
+    "implementation": "AuthzForce Core PDP CLI 21.0.1",
+    "observedAtUtc": "2026-11-29T03:19:29.463Z",
+    "inputs": {
+      "policySha256": "91486e9c3cfa85b6719e0d389d9745a788f129f628564dcca184a228711b372a",
+      "requestSha256": "040eac710a7964d6df64b9e4d42c642c6e159d74c85fc4118b80e4ea4f4cb03a"
+    },
+    "responseSha256": "6baa14c3b972ba3a6c0ee65ceb27f189b312d91e39bfce0e6de4daeb214728a3"
+  }
+}

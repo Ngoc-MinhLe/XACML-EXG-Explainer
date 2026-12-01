@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pdp xmlns="http://authzforce.github.io/core/xmlns/pdp/8"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="8.1">
+  <policyProvider xsi:type="StaticPolicyProvider" id="local">
+    <policyLocation>${PARENT_DIR}/policy.xml</policyLocation>
+  </policyProvider>
+</pdp>

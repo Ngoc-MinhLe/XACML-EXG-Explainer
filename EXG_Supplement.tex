@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={EXG-Explainer Supplementary Material},pdfauthor={}}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,
+  keepspaces=true,frame=single,rulecolor=\color{black!30},backgroundcolor=\color{black!3},
+  showstringspaces=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries EXG-Explainer Supplementary Material}\par
+\vspace{4pt}
+{\large Executable examples and explanation disclosure}
+\end{center}
+
+\section{Listing 1 and Figure 2}
+
+The \texttt{listing1/} directory contains an executable XACML~3.0
+counterpart of the illustrative policy in Listing~1, the two requests
+in Example~4, and the observed XML responses from AuthzForce Core PDP
+CLI~21.0.1. The XACML~3.0 condition uses
+\texttt{string-one-and-only} to obtain the single resource value
+from the attribute bag for the equality test.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\hline
+Role & Resource & PDP decision & Selected rule \\
+\hline
+\texttt{staff} & \texttt{confidential} & \textit{Deny} & \texttt{DenyConfidential} \\
+\texttt{admin} & \texttt{public} & \textit{Permit} & \texttt{PermitAdmin} \\
+\hline
+\end{tabular}
+\end{center}
+
+In the first case, the resource condition is true and the admin target
+does not match. In the second, the admin target matches and the
+resource condition is false. Both EXG paths go from the selected
+condition or target through the corresponding rule, combining node,
+and policy node to the decision. The exact paths are supplied in
+\texttt{listing1/verified-paths.json}.
+
+\section{Nested-policy diagnostic example}
+
+The policy in \texttt{policy.xml} has root policy set \texttt{PS-01},
+version \texttt{1.0}. The request in \texttt{request.xml} supplies
+\texttt{role=physician} and \texttt{resource-type=record}. The required
+\texttt{location} attribute is absent. AuthzForce returns
+\textit{Indeterminate} with a missing-attribute status for
+\texttt{location}. The original response is in \texttt{pdp-response.xml}.
+
+EXG-Explainer v7.1.0 identifies the condition of Deny rule \texttt{r031}
+as the point to inspect. Under \texttt{deny-overrides}, its
+Indeterminate\{D\} combines with \textit{Permit} from rule
+\texttt{r032} to yield Indeterminate\{DP\} in \texttt{P-03}.
+That outcome propagates through \texttt{PS-01} to the visible
+decision \textit{Indeterminate}. An administrator can inspect the
+\texttt{r031} condition and check how the request context supplies
+\texttt{location}.
+
+\newpage
+\section{Administrator and requester outputs}
+
+The two excerpts below are taken from the same nested request.
+The administrator excerpt is from \texttt{explanation.json}.
+The requester JSON in \texttt{requester.json} is shown in full.
+
+\noindent
+\begin{minipage}[t]{0.55\linewidth}
+\textbf{Administrator excerpt}
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily]
+Visible decision: Indeterminate
+Rule r031 (Effect=Deny) -> Indeterminate{D}  [Condition=Ind: location is missing (MustBePresent)]
+Rule r032 (Effect=Permit) -> Permit  [no target/condition (always applicable)]
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}
+\textbf{Requester output}
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily]
+{
+  "decision": "Indeterminate",
+  "message": "The request could not be evaluated."
+}
+\end{lstlisting}
+\end{minipage}
+
+The application assumes a trusted administrator with access to the policy
+and request attributes. The requester preview is a display mode inside
+the administrator application. For an untrusted requester, the intended
+output is the separate redacted export, which contains only a visible
+decision and a generic message.
+
+The administrator export records the policy identifier and version,
+the request, UTC timestamps, the internal and visible decisions, and
+their supporting evidence. The replay script adds SHA-256 fingerprints
+for the policy, request, and observed PDP response. The inputs are
+synthetic. The example evaluates export generation and replay.
+Long-term retention and tamper-evident logging lie outside this evaluation.
+
+\section{Reproduction}
+
+From the extracted package, run the following commands using Node.js~18
+or later. The scripts use the saved PDP responses by default.
+\begin{lstlisting}
+node verify-listing1.js
+node replay.js > explanation-replayed.json
+node replay.js --requester > requester-replayed.json
+\end{lstlisting}
+
+For fresh independent PDP evaluations, use Java~17 or later and the
+\href{https://repo.maven.apache.org/maven2/org/ow2/authzforce/authzforce-ce-core-pdp-cli/21.0.1/}{AuthzForce Core PDP CLI~21.0.1 JAR}.
+Both scripts verify the JAR fingerprint. Substitute the local JAR path
+for \texttt{authzforce.jar}.
+\begin{lstlisting}
+node verify-listing1.js authzforce.jar
+node replay.js authzforce.jar fresh > explanation-fresh.json
+\end{lstlisting}
+The Listing~1 PDP runs are separate from the 23-case comparison in the
+article. Replaying the nested case regenerates the explanation and uses
+the current export timestamp. The fresh mode also records a new PDP
+observation time.
+\end{document}

@@ -1,0 +1,74 @@
+[
+  {
+    "request": {
+      "role": "staff",
+      "resource": "confidential"
+    },
+    "visibleDecision": "Deny",
+    "paths": [
+      [
+        {
+          "type": "Condition",
+          "id": "Condition(DenyConfidential)",
+          "value": "True"
+        },
+        {
+          "type": "Rule",
+          "id": "DenyConfidential",
+          "value": "D"
+        },
+        {
+          "type": "CombiningAlg",
+          "id": "deny-overrides(example-policy)",
+          "value": "D"
+        },
+        {
+          "type": "Policy",
+          "id": "example-policy",
+          "value": "D"
+        },
+        {
+          "type": "Decision",
+          "id": "Decision",
+          "value": "D"
+        }
+      ]
+    ]
+  },
+  {
+    "request": {
+      "role": "admin",
+      "resource": "public"
+    },
+    "visibleDecision": "Permit",
+    "paths": [
+      [
+        {
+          "type": "Target",
+          "id": "Target(PermitAdmin)",
+          "value": "Match"
+        },
+        {
+          "type": "Rule",
+          "id": "PermitAdmin",
+          "value": "P"
+        },
+        {
+          "type": "CombiningAlg",
+          "id": "deny-overrides(example-policy)",
+          "value": "P"
+        },
+        {
+          "type": "Policy",
+          "id": "example-policy",
+          "value": "P"
+        },
+        {
+          "type": "Decision",
+          "id": "Decision",
+          "value": "P"
+        }
+      ]
+    ]
+  }
+]
